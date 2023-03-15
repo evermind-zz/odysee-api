@@ -14,14 +14,14 @@ import com.odysee.app.model.Claim;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class PublishClaimTaskDelegate extends AsyncTask<Void, Void, Claim> {
+public class PublishClaimTask extends TaskDelegate<Void, Void, Claim> {
     private final Claim claim;
     private final View progressView;
     private final String authToken;
     private final ClaimResultHandler handler;
     private Exception error;
 
-    public PublishClaimTaskDelegate(Claim claim, View progressView, String authToken, ClaimResultHandler handler) {
+    public PublishClaimTask(Claim claim, View progressView, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.progressView = progressView;
         this.authToken = authToken;

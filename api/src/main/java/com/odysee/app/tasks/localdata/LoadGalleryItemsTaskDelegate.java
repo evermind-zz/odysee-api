@@ -22,13 +22,13 @@ import java.util.List;
 import com.odysee.app.model.GalleryItem;
 import com.odysee.app.utils.Helper;
 
-public class LoadGalleryItemsTaskDelegate extends AsyncTask<Void, GalleryItem, List<GalleryItem>> {
-    private static final String TAG = "LoadGalleryItemsTaskDelegate";
+public class LoadGalleryItemsTask extends TaskDelegate<Void, GalleryItem, List<GalleryItem>> {
+    private static final String TAG = "LoadGalleryItemsTask";
     private final LoadGalleryHandler handler;
     private final View progressView;
     private final Context context;
 
-    public LoadGalleryItemsTaskDelegate(View progressView, Context context, LoadGalleryHandler handler) {
+    public LoadGalleryItemsTask(View progressView, Context context, LoadGalleryHandler handler) {
         this.progressView = progressView;
         this.context = context;
         this.handler = handler;

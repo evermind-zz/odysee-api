@@ -12,14 +12,14 @@ import com.odysee.app.model.Page;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class ClaimSearchTaskDelegate extends AsyncTask<Void, Void, Page> {
+public class ClaimSearchTask extends TaskDelegate<Void, Void, Page> {
     private final Map<String, Object> options;
     private final String connectionString;
     private final ClaimSearchResultHandler handler;
     private final View progressView;
     private ApiCallException error;
 
-    public ClaimSearchTaskDelegate(Map<String, Object> options, String connectionString, View progressView, ClaimSearchResultHandler handler) {
+    public ClaimSearchTask(Map<String, Object> options, String connectionString, View progressView, ClaimSearchResultHandler handler) {
         this.options = options;
         this.connectionString = connectionString;
         this.progressView = progressView;

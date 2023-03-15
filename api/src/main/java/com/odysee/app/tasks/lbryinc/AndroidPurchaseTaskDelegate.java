@@ -20,14 +20,14 @@ import com.odysee.app.tasks.RewardVerifiedHandler;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class AndroidPurchaseTaskDelegate extends AsyncTask<Void, Void, RewardVerified> {
+public class AndroidPurchaseTask extends TaskDelegate<Void, Void, RewardVerified> {
     private final Context context;
     private final View progressView;
     private final String purchaseToken;
     private final RewardVerifiedHandler handler;
     private Exception error;
 
-    public AndroidPurchaseTaskDelegate(String purchaseToken, View progressView, Context context, RewardVerifiedHandler handler) {
+    public AndroidPurchaseTask(String purchaseToken, View progressView, Context context, RewardVerifiedHandler handler) {
         this.purchaseToken = purchaseToken;
         this.progressView = progressView;
         this.context = context;

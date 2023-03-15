@@ -11,12 +11,12 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class FetchReferralCodeTaskDelegate extends AsyncTask<Void, Void, String> {
+public class FetchReferralCodeTask extends TaskDelegate<Void, Void, String> {
     private final FetchReferralCodeHandler handler;
     private final View progressView;
     private Exception error;
 
-    public FetchReferralCodeTaskDelegate(View progressView, FetchReferralCodeHandler handler) {
+    public FetchReferralCodeTask(View progressView, FetchReferralCodeHandler handler) {
         this.progressView = progressView;
         this.handler = handler;
     }

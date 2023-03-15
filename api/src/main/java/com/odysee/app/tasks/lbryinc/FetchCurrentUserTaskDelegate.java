@@ -6,12 +6,12 @@ import android.os.AsyncTask;
 import com.odysee.app.model.lbryinc.User;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class FetchCurrentUserTaskDelegate extends AsyncTask<Void, Void, User> {
+public class FetchCurrentUserTask extends TaskDelegate<Void, Void, User> {
     private final Context context;
     private Exception error;
     private final FetchUserTaskHandler handler;
 
-    public FetchCurrentUserTaskDelegate(Context context, FetchUserTaskHandler handler) {
+    public FetchCurrentUserTask(Context context, FetchUserTaskHandler handler) {
         this.context = context;
         this.handler = handler;
     }

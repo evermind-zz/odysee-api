@@ -19,7 +19,7 @@ import com.odysee.app.model.Claim;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class StreamRepostTaskDelegate extends AsyncTask<Void, Void, Claim> {
+public class StreamRepostTask extends TaskDelegate<Void, Void, Claim> {
     private final String name;
     private final BigDecimal bid;
     private final String claimId;
@@ -29,7 +29,7 @@ public class StreamRepostTaskDelegate extends AsyncTask<Void, Void, Claim> {
     private final ClaimResultHandler handler;
     private Exception error;
 
-    public StreamRepostTaskDelegate(String name, BigDecimal bid, String claimId, String channelId, View progressView, String authToken, ClaimResultHandler handler) {
+    public StreamRepostTask(String name, BigDecimal bid, String claimId, String channelId, View progressView, String authToken, ClaimResultHandler handler) {
         this.name = name;
         this.bid = bid;
         this.claimId = claimId;

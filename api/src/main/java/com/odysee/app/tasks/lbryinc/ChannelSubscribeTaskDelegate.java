@@ -10,7 +10,7 @@ import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.lbryinc.Subscription;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class ChannelSubscribeTaskDelegate extends AsyncTask<Void, Void, Boolean> {
+public class ChannelSubscribeTask extends TaskDelegate<Void, Void, Boolean> {
     private final Context context;
     private final String channelClaimId;
     private final Subscription subscription;
@@ -18,7 +18,7 @@ public class ChannelSubscribeTaskDelegate extends AsyncTask<Void, Void, Boolean>
     private Exception error;
     private final boolean isUnsubscribing;
 
-    public ChannelSubscribeTaskDelegate(Context context, String channelClaimId, Subscription subscription, boolean isUnsubscribing, ChannelSubscribeHandler handler) {
+    public ChannelSubscribeTask(Context context, String channelClaimId, Subscription subscription, boolean isUnsubscribing, ChannelSubscribeHandler handler) {
         this.context = context;
         this.channelClaimId = channelClaimId;
         this.subscription = subscription;

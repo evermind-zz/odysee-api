@@ -14,7 +14,7 @@ import com.odysee.app.exceptions.ApiCallException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class AbandonChannelTaskDelegate extends AsyncTask<Void, Void, Boolean> {
+public class AbandonChannelTask extends TaskDelegate<Void, Void, Boolean> {
     private final List<String> claimIds;
     private List<String> successfulClaimIds;
     private List<String> failedClaimIds;
@@ -23,7 +23,7 @@ public class AbandonChannelTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final AbandonHandler handler;
     private String authToken;
 
-    public AbandonChannelTaskDelegate(List<String> claimIds, View progressView, String authToken, AbandonHandler handler) {
+    public AbandonChannelTask(List<String> claimIds, View progressView, String authToken, AbandonHandler handler) {
         this.claimIds = claimIds;
         this.progressView = progressView;
         this.authToken = authToken;

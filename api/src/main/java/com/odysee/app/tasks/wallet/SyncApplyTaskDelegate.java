@@ -13,7 +13,7 @@ import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class SyncApplyTaskDelegate extends AsyncTask<Void, Void, Boolean> {
+public class SyncApplyTask extends TaskDelegate<Void, Void, Boolean> {
     // flag to indicate if this sync_apply is to fetch wallet data or apply data
     private boolean fetch;
     private Exception error;
@@ -25,13 +25,13 @@ public class SyncApplyTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private String syncHash;
     private String syncData;
 
-    public SyncApplyTaskDelegate(boolean fetch, String password, SyncTaskHandler handler) {
+    public SyncApplyTask(boolean fetch, String password, SyncTaskHandler handler) {
         this.fetch = fetch;
         this.password = password;
         this.handler = handler;
     }
 
-    public SyncApplyTaskDelegate(String password, String data, View progressView, SyncTaskHandler handler) {
+    public SyncApplyTask(String password, String data, View progressView, SyncTaskHandler handler) {
         this.password = password;
         this.data = data;
         this.progressView = progressView;

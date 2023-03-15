@@ -23,7 +23,7 @@ import com.odysee.app.utils.Comments;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class CommentListTaskDelegate extends AsyncTask<Void, Void, List<Comment>> {
+public class CommentListTask extends TaskDelegate<Void, Void, List<Comment>> {
     private final int page;
     private final int pageSize;
     private final String claim;
@@ -31,7 +31,7 @@ public class CommentListTaskDelegate extends AsyncTask<Void, Void, List<Comment>
     private final CommentListHandler handler;
     private Exception error;
 
-    public CommentListTaskDelegate(int page, int pageSize, String claim, ProgressBar progressBar, CommentListHandler handler) {
+    public CommentListTask(int page, int pageSize, String claim, ProgressBar progressBar, CommentListHandler handler) {
         this.page = page;
         this.pageSize = pageSize;
         this.claim = claim;

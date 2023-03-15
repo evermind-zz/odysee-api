@@ -7,11 +7,11 @@ import com.odysee.app.exceptions.AuthTokenInvalidatedException;
 import com.odysee.app.model.lbryinc.User;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class CheckUserEmailVerifiedTaskDelegate extends AsyncTask<Void, Void, Boolean> {
+public class CheckUserEmailVerifiedTask extends TaskDelegate<Void, Void, Boolean> {
     private final Context context;
     private final CheckUserEmailVerifiedHandler handler;
 
-    public CheckUserEmailVerifiedTaskDelegate(Context context, CheckUserEmailVerifiedHandler handler) {
+    public CheckUserEmailVerifiedTask(Context context, CheckUserEmailVerifiedHandler handler) {
         this.context = context;
         this.handler = handler;
     }

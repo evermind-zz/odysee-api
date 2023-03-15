@@ -21,14 +21,14 @@ import com.odysee.app.tasks.RewardVerifiedHandler;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class TwitterVerifyTaskDelegate extends AsyncTask<Void, Void, RewardVerified> {
+public class TwitterVerifyTask extends TaskDelegate<Void, Void, RewardVerified> {
     private final Context context;
     private final View progressView;
     private final TwitterOauth twitterOauth;
     private final RewardVerifiedHandler handler;
     private Exception error;
 
-    public TwitterVerifyTaskDelegate(TwitterOauth twitterOauth, View progressView, Context context, RewardVerifiedHandler handler) {
+    public TwitterVerifyTask(TwitterOauth twitterOauth, View progressView, Context context, RewardVerifiedHandler handler) {
         this.twitterOauth = twitterOauth;
         this.progressView = progressView;
         this.context = context;

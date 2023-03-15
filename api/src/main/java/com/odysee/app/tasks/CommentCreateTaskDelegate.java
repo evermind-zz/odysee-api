@@ -15,20 +15,20 @@ import com.odysee.app.utils.Helper;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class CommentCreateTaskDelegate extends AsyncTask<Void, Void, Comment> {
+public class CommentCreateTask extends TaskDelegate<Void, Void, Comment> {
     private final Comment comment;
     private String authToken;
     private final View progressView;
     private final CommentCreateWithTipHandler handler;
     private Exception error;
 
-    public CommentCreateTaskDelegate(Comment comment, View progressView, CommentCreateWithTipHandler handler) {
+    public CommentCreateTask(Comment comment, View progressView, CommentCreateWithTipHandler handler) {
         this.comment = comment;
         this.progressView = progressView;
         this.handler = handler;
     }
 
-    public CommentCreateTaskDelegate(Comment comment, String authToken, View progressView, CommentCreateWithTipHandler handler) {
+    public CommentCreateTask(Comment comment, String authToken, View progressView, CommentCreateWithTipHandler handler) {
         this(comment, progressView, handler);
         this.authToken = authToken;
     }

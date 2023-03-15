@@ -13,12 +13,12 @@ import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.ViewHistory;
 import com.odysee.app.utils.Helper;
 
-public class FetchViewHistoryTaskDelegate extends AsyncTask<Void, Void, List<ViewHistory>> {
+public class FetchViewHistoryTask extends TaskDelegate<Void, Void, List<ViewHistory>> {
     private final DatabaseHelper dbHelper;
     private final FetchViewHistoryHandler handler;
     private final int pageSize;
     private final Date lastDate;
-    public FetchViewHistoryTaskDelegate(Date lastDate, int pageSize, DatabaseHelper dbHelper, FetchViewHistoryHandler handler) {
+    public FetchViewHistoryTask(Date lastDate, int pageSize, DatabaseHelper dbHelper, FetchViewHistoryHandler handler) {
         this.lastDate = lastDate;
         this.pageSize = pageSize;
         this.dbHelper = dbHelper;

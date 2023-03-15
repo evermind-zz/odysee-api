@@ -10,14 +10,14 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class TwitterAccessTokenTaskDelegate extends AsyncTask<Void, Void, String> {
+public class TwitterAccessTokenTask extends TaskDelegate<Void, Void, String> {
     private static final String ENDPOINT = "https://api.twitter.com/oauth/access_token";
 
     private Exception error;
     private final String oauthParams;
     private final TwitterOauthHandler handler;
 
-    public TwitterAccessTokenTaskDelegate(String oauthParams, TwitterOauthHandler handler) {
+    public TwitterAccessTokenTask(String oauthParams, TwitterOauthHandler handler) {
         this.oauthParams = oauthParams;
         this.handler = handler;
     }

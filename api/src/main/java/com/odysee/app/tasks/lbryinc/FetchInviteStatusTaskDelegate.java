@@ -16,12 +16,12 @@ import com.odysee.app.model.lbryinc.Invitee;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class FetchInviteStatusTaskDelegate extends AsyncTask<Void, Void, List<Invitee>> {
+public class FetchInviteStatusTask extends TaskDelegate<Void, Void, List<Invitee>> {
     private final FetchInviteStatusHandler handler;
     private final View progressView;
     private Exception error;
 
-    public FetchInviteStatusTaskDelegate(View progressView, FetchInviteStatusHandler handler) {
+    public FetchInviteStatusTask(View progressView, FetchInviteStatusHandler handler) {
         this.progressView = progressView;
         this.handler = handler;
     }

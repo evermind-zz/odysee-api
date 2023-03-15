@@ -11,13 +11,13 @@ import com.odysee.app.model.UrlSuggestion;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lighthouse;
 
-public class LighthouseAutoCompleteTaskDelegate extends AsyncTask<Void, Void, List<UrlSuggestion>> {
+public class LighthouseAutoCompleteTask extends TaskDelegate<Void, Void, List<UrlSuggestion>> {
     private final String text;
     private final AutoCompleteResultHandler handler;
     private final View progressView;
     private Exception error;
 
-    public LighthouseAutoCompleteTaskDelegate(String text, View progressView, AutoCompleteResultHandler handler) {
+    public LighthouseAutoCompleteTask(String text, View progressView, AutoCompleteResultHandler handler) {
         this.text = text;
         this.progressView = progressView;
         this.handler = handler;

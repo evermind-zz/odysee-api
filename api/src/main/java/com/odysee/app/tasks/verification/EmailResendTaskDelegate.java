@@ -12,13 +12,13 @@ import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class EmailResendTaskDelegate extends AsyncTask<Void, Void, Boolean> {
+public class EmailResendTask extends TaskDelegate<Void, Void, Boolean> {
     private final String email;
     private final View progressView;
     private final GenericTaskHandler handler;
     private Exception error;
 
-    public EmailResendTaskDelegate(String email, View progressView, GenericTaskHandler handler) {
+    public EmailResendTask(String email, View progressView, GenericTaskHandler handler) {
         this.email = email;
         this.progressView = progressView;
         this.handler = handler;

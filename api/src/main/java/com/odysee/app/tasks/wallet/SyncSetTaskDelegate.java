@@ -12,14 +12,14 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class SyncSetTaskDelegate extends AsyncTask<Void, Void, String> {
+public class SyncSetTask extends TaskDelegate<Void, Void, String> {
     private Exception error;
     private final String oldHash;
     private final String newHash;
     private final String data;
     private final SyncTaskHandler handler;
 
-    public SyncSetTaskDelegate(String oldHash, String newHash, String data, SyncTaskHandler handler) {
+    public SyncSetTask(String oldHash, String newHash, String data, SyncTaskHandler handler) {
         this.oldHash = oldHash;
         this.newHash = newHash;
         this.data = data;

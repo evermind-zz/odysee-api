@@ -10,7 +10,7 @@ import com.odysee.app.model.LbryFile;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class FileListTaskDelegate extends AsyncTask<Void, Void, List<LbryFile>> {
+public class FileListTask extends TaskDelegate<Void, Void, List<LbryFile>> {
     private final String claimId;
     private boolean downloads;
     private int page;
@@ -19,14 +19,14 @@ public class FileListTaskDelegate extends AsyncTask<Void, Void, List<LbryFile>> 
     private final View progressView;
     private ApiCallException error;
 
-    public FileListTaskDelegate(int page, int pageSize, boolean downloads, View progressView, FileListResultHandler handler) {
+    public FileListTask(int page, int pageSize, boolean downloads, View progressView, FileListResultHandler handler) {
         this(null, progressView, handler);
         this.page = page;
         this.pageSize = pageSize;
         this.downloads = downloads;
     }
 
-    public FileListTaskDelegate(String claimId, View progressView, FileListResultHandler handler) {
+    public FileListTask(String claimId, View progressView, FileListResultHandler handler) {
         this.claimId = claimId;
         this.progressView = progressView;
         this.handler = handler;

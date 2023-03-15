@@ -36,7 +36,7 @@ import okhttp3.Response;
 
 // Due to the TusExecutor callback, result is saved in claimResult
 // instead of returning through AsyncTask methods.
-public class TusPublishTaskDelegate extends AsyncTask<Void, Void, Void> {
+public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
     private final Claim claim;
     private final String filePath;
     private final View progressView;
@@ -46,7 +46,7 @@ public class TusPublishTaskDelegate extends AsyncTask<Void, Void, Void> {
     private Exception error;
     private Claim claimResult;
 
-    public TusPublishTaskDelegate(Claim claim, String filePath, View progressView,
+    public TusPublishTask(Claim claim, String filePath, View progressView,
                           String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.filePath = filePath;
