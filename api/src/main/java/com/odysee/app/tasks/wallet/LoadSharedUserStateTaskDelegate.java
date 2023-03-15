@@ -40,7 +40,7 @@ import com.odysee.app.utils.LbryUri;
     sharing_3P?: boolean,
   },
  */
-public class LoadSharedUserStateTask extends AsyncTask<Void, Void, Boolean> {
+public class LoadSharedUserStateTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private static final String KEY = "shared";
 
     private final Context context;
@@ -53,7 +53,7 @@ public class LoadSharedUserStateTask extends AsyncTask<Void, Void, Boolean> {
     private List<LbryUri> blockedChannels;
     private List<String> editedCollectionClaimIds;
 
-    public LoadSharedUserStateTask(Context context, LoadSharedUserStateHandler handler, String authToken) {
+    public LoadSharedUserStateTaskDelegate(Context context, LoadSharedUserStateHandler handler, String authToken) {
         this.context = context;
         this.handler = handler;
         this.authToken = authToken;
@@ -212,7 +212,7 @@ public class LoadSharedUserStateTask extends AsyncTask<Void, Void, Boolean> {
             return true;
         } catch (ApiCallException | JSONException ex) {
             // failed
-            android.util.Log.e("OdyseeSignIn", String.format("LoadSharedUserStateTask error: %s", ex.getMessage()), ex);
+            android.util.Log.e("OdyseeSignIn", String.format("LoadSharedUserStateTaskDelegate error: %s", ex.getMessage()), ex);
             error = ex;
         }
         return false;

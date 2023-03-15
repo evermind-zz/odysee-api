@@ -14,7 +14,7 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class BufferEventTask extends AsyncTask<Void, Void, Void> {
+public class BufferEventTaskDelegate extends AsyncTask<Void, Void, Void> {
     private static final String TAG = "LbryBufferEvent";
     private static final String ENDPOINT = "https://collector-service.api.lbry.tv/api/v1/events/video";
 
@@ -24,7 +24,7 @@ public class BufferEventTask extends AsyncTask<Void, Void, Void> {
     private final long streamPosition;
     private final long bufferDuration;
 
-    public BufferEventTask(String streamUrl, long streamDuration, long streamPosition, long bufferDuration, String userIdHash) {
+    public BufferEventTaskDelegate(String streamUrl, long streamDuration, long streamPosition, long bufferDuration, String userIdHash) {
         this.streamUrl = streamUrl;
         this.bufferDuration = bufferDuration;
         this.streamDuration = streamDuration;

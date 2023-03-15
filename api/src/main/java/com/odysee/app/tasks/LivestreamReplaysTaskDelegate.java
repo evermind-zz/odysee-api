@@ -24,7 +24,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class LivestreamReplaysTask extends AsyncTask<Void, Void, List<LivestreamReplay>> {
+public class LivestreamReplaysTaskDelegate extends AsyncTask<Void, Void, List<LivestreamReplay>> {
     private static final String ODYSEE_LIVESTREAM_REPLAYS_LIST_API = "https://api.odysee.live/replays/list?channel_claim_id=%s&signature=%s&signature_ts=%s&channel_name=%s";
 
     private final Claim channel;
@@ -33,7 +33,7 @@ public class LivestreamReplaysTask extends AsyncTask<Void, Void, List<Livestream
     private final LivestreamReplaysResultHandler handler;
     private Exception error;
 
-    public LivestreamReplaysTask(Claim channel, View progressView, String token, LivestreamReplaysResultHandler handler) {
+    public LivestreamReplaysTaskDelegate(Claim channel, View progressView, String token, LivestreamReplaysResultHandler handler) {
         this.channel = channel;
         this.progressView = progressView;
         this.authToken = token;

@@ -17,7 +17,7 @@ import com.odysee.app.model.Claim;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class PurchaseListTask extends AsyncTask<Void, Void, List<Claim>> {
+public class PurchaseListTaskDelegate extends AsyncTask<Void, Void, List<Claim>> {
     private String claimId;
     private int page;
     private int pageSize;
@@ -25,13 +25,13 @@ public class PurchaseListTask extends AsyncTask<Void, Void, List<Claim>> {
     private final View progressView;
     private Exception error;
 
-    public PurchaseListTask(String claimId, View progressView, ClaimSearchResultHandler handler) {
+    public PurchaseListTaskDelegate(String claimId, View progressView, ClaimSearchResultHandler handler) {
         this.claimId = claimId;
         this.progressView = progressView;
         this.handler = handler;
     }
 
-    public PurchaseListTask(int page, int pageSize, View progressView, ClaimSearchResultHandler handler) {
+    public PurchaseListTaskDelegate(int page, int pageSize, View progressView, ClaimSearchResultHandler handler) {
         this.page = page;
         this.pageSize = pageSize;
         this.progressView = progressView;

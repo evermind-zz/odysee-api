@@ -6,13 +6,13 @@ import android.os.AsyncTask;
 import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.ViewHistory;
 
-public class SaveViewHistoryTask extends AsyncTask<Void, Void, Boolean> {
+public class SaveViewHistoryTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final DatabaseHelper dbHelper;
     private final ViewHistory history;
     private final SaveViewHistoryHandler handler;
     private Exception error;
 
-    public SaveViewHistoryTask(ViewHistory history, DatabaseHelper dbHelper, SaveViewHistoryHandler handler) {
+    public SaveViewHistoryTaskDelegate(ViewHistory history, DatabaseHelper dbHelper, SaveViewHistoryHandler handler) {
         this.history = history;
         this.dbHelper = dbHelper;
         this.handler = handler;

@@ -10,18 +10,18 @@ import com.odysee.app.model.Page;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class ClaimListTask extends AsyncTask<Void, Void, Page> {
+public class ClaimListTaskDelegate extends AsyncTask<Void, Void, Page> {
     private final Map<String, Object> options;
     private final View progressView;
     private final ClaimListResultHandler handler;
     private Exception error;
     private String authToken;
 
-    public ClaimListTask(Map<String, Object> options, String token, View progressView, ClaimListResultHandler handler) {
+    public ClaimListTaskDelegate(Map<String, Object> options, String token, View progressView, ClaimListResultHandler handler) {
         this(options, progressView, handler);
         this.authToken = token;
     }
-    public ClaimListTask(Map<String, Object> options, View progressView, ClaimListResultHandler handler) {
+    public ClaimListTaskDelegate(Map<String, Object> options, View progressView, ClaimListResultHandler handler) {
         this.options = options;
         this.progressView = progressView;
         this.handler = handler;

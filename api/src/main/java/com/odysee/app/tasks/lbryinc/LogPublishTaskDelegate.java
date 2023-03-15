@@ -10,9 +10,9 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.model.Claim;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class LogPublishTask extends AsyncTask<Void, Void, Void> {
+public class LogPublishTaskDelegate extends AsyncTask<Void, Void, Void> {
     private final Claim claimResult;
-    public LogPublishTask(Claim claimResult) {
+    public LogPublishTaskDelegate(Claim claimResult) {
         this.claimResult = claimResult;
     }
     protected Void doInBackground(Void... params) {

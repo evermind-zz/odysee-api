@@ -6,13 +6,13 @@ import android.os.AsyncTask;
 import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.UrlSuggestion;
 
-public class SaveUrlHistoryTask extends AsyncTask<Void, Void, Boolean> {
+public class SaveUrlHistoryTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final DatabaseHelper dbHelper;
     private final UrlSuggestion suggestion;
     private final SaveUrlHistoryHandler handler;
     private Exception error;
 
-    public SaveUrlHistoryTask(UrlSuggestion suggestion, DatabaseHelper dbHelper, SaveUrlHistoryHandler handler) {
+    public SaveUrlHistoryTaskDelegate(UrlSuggestion suggestion, DatabaseHelper dbHelper, SaveUrlHistoryHandler handler) {
         this.suggestion = suggestion;
         this.dbHelper = dbHelper;
         this.handler = handler;

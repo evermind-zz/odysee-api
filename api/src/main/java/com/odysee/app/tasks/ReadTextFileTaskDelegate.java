@@ -9,11 +9,11 @@ import java.io.InputStreamReader;
 
 import com.odysee.app.utils.Helper;
 
-public class ReadTextFileTask extends AsyncTask<Void, Void, String> {
+public class ReadTextFileTaskDelegate extends AsyncTask<Void, Void, String> {
     private final String filePath;
     private Exception error;
     private final ReadTextFileHandler handler;
-    public ReadTextFileTask(String filePath, ReadTextFileHandler handler) {
+    public ReadTextFileTaskDelegate(String filePath, ReadTextFileHandler handler) {
         this.filePath = filePath;
         this.handler = handler;
     }

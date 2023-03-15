@@ -10,10 +10,10 @@ import java.util.List;
 import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.UrlSuggestion;
 
-public class FetchRecentUrlHistoryTask extends AsyncTask<Void, Void, List<UrlSuggestion>> {
+public class FetchRecentUrlHistoryTaskDelegate extends AsyncTask<Void, Void, List<UrlSuggestion>> {
     private final DatabaseHelper dbHelper;
     private final FetchRecentUrlHistoryHandler handler;
-    public FetchRecentUrlHistoryTask(DatabaseHelper dbHelper, FetchRecentUrlHistoryHandler handler) {
+    public FetchRecentUrlHistoryTaskDelegate(DatabaseHelper dbHelper, FetchRecentUrlHistoryHandler handler) {
         this.dbHelper = dbHelper;
         this.handler = handler;
     }

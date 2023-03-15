@@ -18,7 +18,7 @@ import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class ClaimRewardTask extends AsyncTask<Void, Void, String> {
+public class ClaimRewardTaskDelegate extends AsyncTask<Void, Void, String> {
 
     private final String type;
     private final String rewardCode;
@@ -27,7 +27,7 @@ public class ClaimRewardTask extends AsyncTask<Void, Void, String> {
     private final ClaimRewardHandler handler;
     private Exception error;
 
-    public ClaimRewardTask(String type, String rewardCode, String authToken, ClaimRewardHandler handler) {
+    public ClaimRewardTaskDelegate(String type, String rewardCode, String authToken, ClaimRewardHandler handler) {
         this.type = type;
         this.rewardCode = rewardCode;
         this.authToken = authToken;

@@ -24,7 +24,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class ReplayPublishTask extends AsyncTask<Void, Void, Claim> {
+public class ReplayPublishTaskDelegate extends AsyncTask<Void, Void, Claim> {
     private static final String PUBLISH_ENDPOINT = "https://publish.na-backend.odysee.com/v1";
 
     private final Claim claim;
@@ -34,7 +34,7 @@ public class ReplayPublishTask extends AsyncTask<Void, Void, Claim> {
     private final ClaimResultHandler handler;
     private Exception error;
 
-    public ReplayPublishTask(Claim claim, String remoteUrl, View progressView, String authToken, ClaimResultHandler handler) {
+    public ReplayPublishTaskDelegate(Claim claim, String remoteUrl, View progressView, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.remoteUrl = remoteUrl;
         this.progressView = progressView;

@@ -12,7 +12,7 @@ import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class PhoneNewVerifyTask extends AsyncTask<Void, Void, Boolean> {
+public class PhoneNewVerifyTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final String countryCode;
     private final String phoneNumber;
     private final String verificationCode;
@@ -20,7 +20,7 @@ public class PhoneNewVerifyTask extends AsyncTask<Void, Void, Boolean> {
     private final GenericTaskHandler handler;
     private Exception error;
 
-    public PhoneNewVerifyTask(String countryCode, String phoneNumber, String verificationCode, View progressView, GenericTaskHandler handler) {
+    public PhoneNewVerifyTaskDelegate(String countryCode, String phoneNumber, String verificationCode, View progressView, GenericTaskHandler handler) {
         this.countryCode = countryCode;
         this.phoneNumber = phoneNumber;
         this.verificationCode = verificationCode;

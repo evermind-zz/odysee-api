@@ -20,14 +20,14 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class UploadImageTask extends AsyncTask<Void, Void, String> {
+public class UploadImageTaskDelegate extends AsyncTask<Void, Void, String> {
     private static final String UPLOAD_CDN_ENDPOINT = "https://thumbs.odycdn.com/upload";
     private final String filePath;
     private final View progressView;
     private final UploadThumbnailHandler handler;
     private Exception error;
 
-    public UploadImageTask(String filePath, View progressView, UploadThumbnailHandler handler) {
+    public UploadImageTaskDelegate(String filePath, View progressView, UploadThumbnailHandler handler) {
         this.filePath = filePath;
         this.progressView = progressView;
         this.handler = handler;

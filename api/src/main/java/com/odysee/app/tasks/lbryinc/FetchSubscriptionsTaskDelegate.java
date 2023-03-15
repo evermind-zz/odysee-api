@@ -24,14 +24,14 @@ import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 import com.odysee.app.utils.LbryUri;
 
-public class FetchSubscriptionsTask extends AsyncTask<Void, Void, List<Subscription>> {
+public class FetchSubscriptionsTaskDelegate extends AsyncTask<Void, Void, List<Subscription>> {
     private final Context context;
     private final FetchSubscriptionsHandler handler;
     private final ProgressBar progressBar;
     private String authToken;
     private Exception error;
 
-    public FetchSubscriptionsTask(Context context, ProgressBar progressBar, String authToken, FetchSubscriptionsHandler handler) {
+    public FetchSubscriptionsTaskDelegate(Context context, ProgressBar progressBar, String authToken, FetchSubscriptionsHandler handler) {
         this.context = context;
         this.progressBar = progressBar;
         this.handler = handler;

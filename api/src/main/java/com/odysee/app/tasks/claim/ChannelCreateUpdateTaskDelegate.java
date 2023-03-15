@@ -19,7 +19,7 @@ import com.odysee.app.model.Claim;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class ChannelCreateUpdateTask extends AsyncTask<Void, Void, Claim> {
+public class ChannelCreateUpdateTaskDelegate extends AsyncTask<Void, Void, Claim> {
     private final Claim claim;
     private final BigDecimal deposit;
     private final boolean update;
@@ -28,7 +28,7 @@ public class ChannelCreateUpdateTask extends AsyncTask<Void, Void, Claim> {
     private final View progressView;
     private String authToken;
 
-    public ChannelCreateUpdateTask(Claim claim, BigDecimal deposit, boolean update, View progressView, String authToken, ClaimResultHandler handler) {
+    public ChannelCreateUpdateTaskDelegate(Claim claim, BigDecimal deposit, boolean update, View progressView, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.deposit = deposit;
         this.update = update;

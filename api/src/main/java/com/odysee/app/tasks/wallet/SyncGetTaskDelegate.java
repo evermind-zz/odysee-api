@@ -17,7 +17,7 @@ import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class SyncGetTask extends AsyncTask<Void, Void, WalletSync> {
+public class SyncGetTaskDelegate extends AsyncTask<Void, Void, WalletSync> {
 
     private final boolean applySyncChanges;
     private boolean applySyncSuccessful;
@@ -30,7 +30,7 @@ public class SyncGetTask extends AsyncTask<Void, Void, WalletSync> {
     private String syncHash;
     private String syncData;
 
-    public SyncGetTask(String password, boolean applySyncChanges, View progressView, SyncTaskHandler handler) {
+    public SyncGetTaskDelegate(String password, boolean applySyncChanges, View progressView, SyncTaskHandler handler) {
         this.password = password;
         this.progressView = progressView;
         this.applySyncChanges = applySyncChanges;

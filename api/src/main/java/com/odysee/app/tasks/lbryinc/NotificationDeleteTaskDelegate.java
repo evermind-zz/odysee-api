@@ -11,10 +11,10 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class NotificationDeleteTask extends AsyncTask<Void, Void, Boolean> {
+public class NotificationDeleteTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final List<Long> ids;
 
-    public NotificationDeleteTask(List<Long> ids) {
+    public NotificationDeleteTaskDelegate(List<Long> ids) {
         this.ids = ids;
     }
 

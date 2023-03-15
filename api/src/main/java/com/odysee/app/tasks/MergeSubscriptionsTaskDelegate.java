@@ -13,8 +13,8 @@ import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.lbryinc.Subscription;
 
 // background task to create a diff of local and remote subscriptions and try to merge
-public class MergeSubscriptionsTask extends AsyncTask<Void, Void, List<Subscription>> {
-    private static final String TAG = "MergeSubscriptionsTask";
+public class MergeSubscriptionsTaskDelegate extends AsyncTask<Void, Void, List<Subscription>> {
+    private static final String TAG = "MergeSubscriptionsTaskDelegate";
     private final Context context;
     private final List<Subscription> base;
     private List<Subscription> diff;
@@ -22,7 +22,7 @@ public class MergeSubscriptionsTask extends AsyncTask<Void, Void, List<Subscript
     private Exception error;
     private final boolean replaceLocal;
 
-    public MergeSubscriptionsTask(List<Subscription> base, boolean replaceLocal, Context context, MergeSubscriptionsHandler handler) {
+    public MergeSubscriptionsTaskDelegate(List<Subscription> base, boolean replaceLocal, Context context, MergeSubscriptionsHandler handler) {
         this.base = base;
         this.replaceLocal = replaceLocal;
         this.context = context;

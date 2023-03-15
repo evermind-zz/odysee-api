@@ -9,14 +9,14 @@ import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.Tag;
 import com.odysee.app.utils.Lbry;
 
-public class FollowUnfollowTagTask extends AsyncTask<Void, Void, Boolean> {
+public class FollowUnfollowTagTaskDelegate extends AsyncTask<Void, Void, Boolean> {
     private final Tag tag;
     private final boolean unfollowing;
     private final Context context;
     private final FollowUnfollowTagHandler handler;
     private Exception error;
 
-    public FollowUnfollowTagTask(Tag tag, boolean unfollowing, Context context, FollowUnfollowTagHandler handler) {
+    public FollowUnfollowTagTaskDelegate(Tag tag, boolean unfollowing, Context context, FollowUnfollowTagHandler handler) {
         this.tag = tag;
         this.context = context;
         this.unfollowing = unfollowing;

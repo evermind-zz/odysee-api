@@ -11,12 +11,12 @@ import com.odysee.app.MainActivity;
 import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.Tag;
 
-public class LoadTagsTask extends AsyncTask<Void, Void, List<Tag>> {
+public class LoadTagsTaskDelegate extends AsyncTask<Void, Void, List<Tag>> {
     private final Context context;
     private final LoadTagsHandler handler;
     private Exception error;
 
-    public LoadTagsTask(Context context, LoadTagsHandler handler) {
+    public LoadTagsTaskDelegate(Context context, LoadTagsHandler handler) {
         this.context = context;
         this.handler = handler;
     }

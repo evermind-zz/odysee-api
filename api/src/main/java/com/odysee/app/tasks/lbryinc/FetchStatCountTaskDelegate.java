@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class FetchStatCountTask extends AsyncTask<Void, Void, List<Integer>> {
+public class FetchStatCountTaskDelegate extends AsyncTask<Void, Void, List<Integer>> {
     public static final int STAT_VIEW_COUNT = 1;
     public static final int STAT_SUB_COUNT = 2;
 
@@ -25,10 +25,10 @@ public class FetchStatCountTask extends AsyncTask<Void, Void, List<Integer>> {
     private final View progressView;
     private Exception error;
 
-    public FetchStatCountTask(int stat, String claimId, View progressView, FetchStatCountHandler handler) {
+    public FetchStatCountTaskDelegate(int stat, String claimId, View progressView, FetchStatCountHandler handler) {
         this(stat, Collections.singletonList(claimId), progressView, handler);
     }
-    public FetchStatCountTask(int stat, List<String> claimIds, View progressView, FetchStatCountHandler handler) {
+    public FetchStatCountTaskDelegate(int stat, List<String> claimIds, View progressView, FetchStatCountHandler handler) {
         this.stat = stat;
         this.claimIds = claimIds;
         this.progressView = progressView;

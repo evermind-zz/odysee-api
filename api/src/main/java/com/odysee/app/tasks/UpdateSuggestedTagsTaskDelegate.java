@@ -11,7 +11,7 @@ import com.odysee.app.model.Tag;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
-public class UpdateSuggestedTagsTask extends AsyncTask<Void, Void, List<Tag>> {
+public class UpdateSuggestedTagsTaskDelegate extends AsyncTask<Void, Void, List<Tag>> {
 
     private final boolean clearPrevious;
     private final boolean excludeMature;
@@ -21,7 +21,7 @@ public class UpdateSuggestedTagsTask extends AsyncTask<Void, Void, List<Tag>> {
     private final TagListAdapter suggestedTagsAdapter;
     private final KnownTagsHandler handler;
 
-    public UpdateSuggestedTagsTask(
+    public UpdateSuggestedTagsTaskDelegate(
             String filter,
             int limit,
             TagListAdapter addedTagsAdapter,
