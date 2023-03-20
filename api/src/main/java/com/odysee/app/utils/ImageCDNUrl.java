@@ -1,7 +1,7 @@
 package com.odysee.app.utils;
 
-import androidx.annotation.Nullable;
-import org.jetbrains.annotations.NotNull;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 public final class ImageCDNUrl {
     private String appendedPath = "";
@@ -18,7 +18,7 @@ public final class ImageCDNUrl {
         }
     }
 
-    @NotNull
+    @Nonnull
     @Override
     public String toString() {
         String url = "https://thumbnails.odycdn.com/optimize/";

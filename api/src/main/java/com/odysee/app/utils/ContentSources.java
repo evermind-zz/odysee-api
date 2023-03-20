@@ -1,7 +1,5 @@
 package com.odysee.app.utils;
 
-import android.annotation.SuppressLint;
-
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
@@ -21,8 +19,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
+import javax.annotation.Nonnull;
 
-import androidx.annotation.NonNull;
 import lombok.Data;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -235,7 +233,7 @@ public abstract class ContentSources {
 
     protected abstract String getContentCache();
 
-    @NonNull
+    @Nonnull
     protected abstract String getDefaultCategoriesFromShippedAsset() throws IOException;
 
     private String getLangKey() {
