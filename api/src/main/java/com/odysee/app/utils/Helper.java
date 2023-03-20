@@ -533,14 +533,14 @@ public final class Helper {
         List<Claim> filtered = new ArrayList<>();
         for (Claim claim : claims) {
             String outpoint = String.format("%s:%d", claim.getTxid(), claim.getNout());
-            if (LbryioAndroid.getInstance().getInstance().blockedOutpoints.contains(outpoint) || LbryioAndroid.getInstance().getInstance().filteredOutpoints.contains(outpoint)) {
+            if (LbryioAndroid.getInstance().blockedOutpoints.contains(outpoint) || LbryioAndroid.getInstance().filteredOutpoints.contains(outpoint)) {
                 continue;
             }
 
             if (claim.getSigningChannel() != null) {
                 Claim signingChannel = claim.getSigningChannel();
                 String channelOutpoint = String.format("%s:%d", signingChannel.getTxid(), signingChannel.getNout());
-                if (LbryioAndroid.getInstance().getInstance().blockedOutpoints.contains(channelOutpoint) || LbryioAndroid.getInstance().getInstance().filteredOutpoints.contains(channelOutpoint)) {
+                if (LbryioAndroid.getInstance().blockedOutpoints.contains(channelOutpoint) || LbryioAndroid.getInstance().filteredOutpoints.contains(channelOutpoint)) {
                     continue;
                 }
             }
@@ -555,13 +555,13 @@ public final class Helper {
         if (claim.getSigningChannel() != null) {
             Claim signingChannel = claim.getSigningChannel();
             String channelOutpoint = String.format("%s:%d", signingChannel.getTxid(), signingChannel.getNout());
-            if (LbryioAndroid.getInstance().getInstance().blockedOutpoints.contains(channelOutpoint)) {
+            if (LbryioAndroid.getInstance().blockedOutpoints.contains(channelOutpoint)) {
                 return true;
             }
         }
 
         String outpoint = String.format("%s:%d", claim.getTxid(), claim.getNout());
-        return LbryioAndroid.getInstance().getInstance().blockedOutpoints.contains(outpoint);
+        return LbryioAndroid.getInstance().blockedOutpoints.contains(outpoint);
     }
 
     public static Map<String, Object> buildPublishOptions(Claim claim) {
