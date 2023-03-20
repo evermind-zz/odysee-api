@@ -9,7 +9,6 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import com.odysee.app.R;
 import com.odysee.app.exceptions.LbryUriException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.LbryUri;
