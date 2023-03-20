@@ -33,7 +33,7 @@ public class Comments {
     }
 
     public static JSONObject channelSignPrivate(JSONObject params, final String channelId, final String channelName, final String hexDataSource) throws ApiCallException, JSONException {
-        final String hexData = HelperAndroid.toHexString(hexDataSource);
+        final String hexData = Helper.toHexString(hexDataSource);
 
         Map<String, Object> signingParams = new HashMap<>(3);
         signingParams.put("hexdata", hexData);

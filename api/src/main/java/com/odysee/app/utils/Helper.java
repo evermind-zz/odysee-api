@@ -1,6 +1,14 @@
 package com.odysee.app.utils;
 
 
+import com.odysee.app.model.Claim;
+import com.odysee.app.model.Comment;
+import com.odysee.app.model.LbryFile;
+import com.odysee.app.model.OdyseeCollection;
+import com.odysee.app.model.Tag;
+import com.odysee.app.model.ViewHistory;
+
+import org.apache.commons.codec.binary.Hex;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -8,6 +16,7 @@ import org.json.JSONObject;
 import java.io.Closeable;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.SimpleDateFormat;
@@ -21,15 +30,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-
-import com.odysee.app.dialog.ContentFromDialogFragment;
-import com.odysee.app.dialog.ContentSortDialogFragment;
-import com.odysee.app.model.Claim;
-import com.odysee.app.model.Comment;
-import com.odysee.app.model.LbryFile;
-import com.odysee.app.model.OdyseeCollection;
-import com.odysee.app.model.Tag;
-import com.odysee.app.model.ViewHistory;
 
 import okhttp3.MediaType;
 
@@ -289,11 +289,11 @@ public final class Helper {
     public static List<String> buildContentSortOrder(int sortBy) {
         List<String> sortOrder = new ArrayList<>();
         switch (sortBy) {
-            case ContentSortDialogFragment.ITEM_SORT_BY_NEW:
+            case Constants.ITEM_SORT_BY_NEW:
                 sortOrder = Arrays.asList(Claim.ORDER_BY_RELEASE_TIME); break;
-            case ContentSortDialogFragment.ITEM_SORT_BY_TOP:
+            case Constants.ITEM_SORT_BY_TOP:
                 sortOrder = Arrays.asList(Claim.ORDER_BY_EFFECTIVE_AMOUNT); break;
-            case ContentSortDialogFragment.ITEM_SORT_BY_TRENDING:
+            case Constants.ITEM_SORT_BY_TRENDING:
                 sortOrder = Arrays.asList(Claim.ORDER_BY_TRENDING_GROUP, Claim.ORDER_BY_TRENDING_MIXED); break;
         }
 
@@ -301,16 +301,16 @@ public final class Helper {
     }
 
     public static String buildReleaseTime(int contentFrom) {
-        if (contentFrom == 0 || contentFrom == ContentFromDialogFragment.ITEM_FROM_ALL_TIME) {
+        if (contentFrom == 0 || contentFrom == Constants.ITEM_FROM_ALL_TIME) {
             return null;
         }
 
         Calendar cal = Calendar.getInstance();
         switch (contentFrom) {
-            case ContentFromDialogFragment.ITEM_FROM_PAST_24_HOURS: cal.add(Calendar.HOUR_OF_DAY, -24) ; break;
-            case ContentFromDialogFragment.ITEM_FROM_PAST_WEEK: default: cal.add(Calendar.DAY_OF_YEAR, -7); break;
-            case ContentFromDialogFragment.ITEM_FROM_PAST_MONTH: cal.add(Calendar.MONTH, -1); break;
-            case ContentFromDialogFragment.ITEM_FROM_PAST_YEAR: cal.add(Calendar.YEAR, -1); break;
+            case Constants.ITEM_FROM_PAST_24_HOURS: cal.add(Calendar.HOUR_OF_DAY, -24) ; break;
+            case Constants.ITEM_FROM_PAST_WEEK: default: cal.add(Calendar.DAY_OF_YEAR, -7); break;
+            case Constants.ITEM_FROM_PAST_MONTH: cal.add(Calendar.MONTH, -1); break;
+            case Constants.ITEM_FROM_PAST_YEAR: cal.add(Calendar.YEAR, -1); break;
         }
 
         return String.format(">%d", Double.valueOf(cal.getTimeInMillis() / 1000.0).longValue());
@@ -606,5 +606,10 @@ public final class Helper {
         }
 
         return options;
+    }
+
+    public static String toHexString(final String value) {
+        final byte[] commentBodyBytes = value.getBytes(StandardCharsets.UTF_8);
+        return new String(Hex.encodeHex(commentBodyBytes));
     }
 }

@@ -19,8 +19,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
-import javax.annotation.Nonnull;
 
+import androidx.annotation.NonNull;
 import lombok.Data;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -109,7 +109,6 @@ public abstract class ContentSources {
         log.debug(TAG, "Attempting to load remote categories");
 
         executorService.execute(new Runnable() {
-            @SuppressLint("ApplySharedPref")
             @Override
             public void run() {
                 List<Category> loadedCategories = new ArrayList<>();
@@ -233,7 +232,7 @@ public abstract class ContentSources {
 
     protected abstract String getContentCache();
 
-    @Nonnull
+    @NonNull
     protected abstract String getDefaultCategoriesFromShippedAsset() throws IOException;
 
     private String getLangKey() {

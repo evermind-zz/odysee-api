@@ -199,7 +199,7 @@ public abstract class Lbryio {
             AUTH_TOKEN = json.getString(AUTH_TOKEN_PARAM);
             broadcastAuthTokenGenerated();
         } catch (JSONException | ClassCastException ex) {
-            LbryAnalytics.logError(String.format("/user/new failed: %s", ex.getMessage()), ex.getClass().getName());
+            // LbryAnalytics.logError(String.format("/user/new failed: %s", ex.getMessage()), ex.getClass().getName());
             throw new LbryioResponseException("auth_token was not set in the response", ex);
         } finally {
             generatingAuthToken = false;
@@ -269,7 +269,7 @@ public abstract class Lbryio {
             User user = gson.fromJson(object.toString(), type);
             return user;
         } catch (LbryioRequestException | LbryioResponseException | ClassCastException | IllegalStateException ex) {
-            LbryAnalytics.logError(String.format("/user/me failed: %s", ex.getMessage()), ex.getClass().getName());
+            // LbryAnalytics.logError(String.format("/user/me failed: %s", ex.getMessage()), ex.getClass().getName());
 
             if (ex instanceof LbryioResponseException) {
                 LbryioResponseException error = (LbryioResponseException) ex;

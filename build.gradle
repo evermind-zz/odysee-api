@@ -12,6 +12,7 @@ allprojects {
     group 'com.github.bravenewpipe'
 
     repositories {
+        google()
         mavenCentral()
         maven { url "https://jitpack.io" }
     }

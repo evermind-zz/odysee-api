@@ -3,7 +3,7 @@ package com.odysee.app.tasks;
 import com.odysee.app.exceptions.ApiCallException;
 import com.odysee.app.model.Claim;
 import com.odysee.app.model.LivestreamReplay;
-import com.odysee.app.utils.HelperAndroid;
+import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
@@ -41,7 +41,7 @@ public class LivestreamReplaysTaskDelegate extends TaskDelegate<Void, Void, List
             // Sign channel data
             Map<String, Object> options = new HashMap<>(2);
             options.put("channel_id", channel.getClaimId());
-            options.put("hexdata", HelperAndroid.toHexString(channel.getName()));
+            options.put("hexdata", Helper.toHexString(channel.getName()));
 
             JSONObject result = (JSONObject) Lbry.authenticatedGenericApiCall(
                     "channel_sign", options, authToken);
