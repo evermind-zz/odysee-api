@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.model.lbryinc.LbryNotification;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -29,7 +29,7 @@ public class NotificationListSupplier implements Supplier<List<LbryNotification>
     public List<LbryNotification> get() {
         List<LbryNotification> notifications = new ArrayList<>();
         try {
-            JSONArray array = (JSONArray) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("notification", "list", options, false));
+            JSONArray array = (JSONArray) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("notification", "list", options, false));
             if (array != null) {
                 for (int i = 0; i < array.length(); i++) {
                     JSONObject item = array.getJSONObject(i);

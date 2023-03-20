@@ -7,7 +7,7 @@ import com.odysee.app.model.Claim;
 import com.odysee.app.model.lbryinc.Reward;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -61,7 +61,7 @@ public class ClaimRewardSupplier implements Supplier<JSONObject> {
                 options.put("auth_token", token);
             }
 
-            return (JSONObject) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("reward", "claim", options, Helper.METHOD_POST, false));
+            return (JSONObject) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("reward", "claim", options, Helper.METHOD_POST, false));
         } catch (JSONException | LbryioRequestException ex) {
             ex.printStackTrace();
             return null;

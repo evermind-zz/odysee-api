@@ -8,7 +8,7 @@ import com.odysee.app.model.lbryinc.Reward;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -63,8 +63,8 @@ public class ClaimRewardTaskDelegate extends TaskDelegate<Void, Void, String> {
                 options.put("auth_token", authToken);
             }
 
-            JSONObject reward = (JSONObject) LbryioAndroid.getInstance().parseResponse(
-                    LbryioAndroid.getInstance().call("reward", "claim", options, Helper.METHOD_POST, false));
+            JSONObject reward = (JSONObject) LbryioJava.getInstance().parseResponse(
+                    LbryioJava.getInstance().call("reward", "claim", options, Helper.METHOD_POST, false));
             if (reward != null) {
                 amountClaimed = Helper.getJSONDouble("reward_amount", 0, reward);
                 message = Helper.getJSONString("reward_notification", "", reward);

@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbryio;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONObject;
 import org.slf4j.LoggerFactory;
@@ -30,7 +30,7 @@ public class UserExistsWithPassword implements Callable<Boolean> {
         options.put("email", email);
 
         try {
-            Response response = LbryioAndroid.getInstance().call("user", "exists", options, Helper.METHOD_POST, true);
+            Response response = LbryioJava.getInstance().call("user", "exists", options, Helper.METHOD_POST, true);
 
             if (response.isSuccessful()) {
                 ResponseBody responseBody = response.body();

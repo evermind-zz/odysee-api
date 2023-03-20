@@ -5,7 +5,7 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -31,7 +31,7 @@ public class EmailNewTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
             Map<String, String> options = new HashMap<>();
             options.put("email", email);
             options.put("send_verification_email", "true");
-            LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("user_email", "new", options, Helper.METHOD_POST, false));
+            LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user_email", "new", options, Helper.METHOD_POST, false));
         } catch (LbryioResponseException ex) {
             if (ex.getStatusCode() == 409) {
                 if (handler != null) {
@@ -43,7 +43,7 @@ public class EmailNewTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
                 options.put("email", email);
                 options.put("only_if_expired", "true");
                 try {
-                    LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("user_email", "resend_token", options, Helper.METHOD_POST, false));
+                    LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user_email", "resend_token", options, Helper.METHOD_POST, false));
                 } catch (LbryioRequestException | LbryioResponseException e) {
                     error = e;
                     return false;

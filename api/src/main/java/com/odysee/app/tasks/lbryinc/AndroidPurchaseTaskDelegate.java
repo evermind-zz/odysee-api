@@ -7,7 +7,7 @@ import com.google.gson.reflect.TypeToken;
 import com.odysee.app.model.lbryinc.RewardVerified;
 import com.odysee.app.tasks.RewardVerifiedHandler;
 import com.odysee.app.tasks.TaskDelegate;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONObject;
 
@@ -30,7 +30,7 @@ public class AndroidPurchaseTaskDelegate extends TaskDelegate<Void, Void, Reward
             Map<String, String> options = new HashMap<>();
             options.put("purchase_token", purchaseToken);
 
-            JSONObject object = (JSONObject) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("verification", "android_purchase", options, true));
+            JSONObject object = (JSONObject) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("verification", "android_purchase", options, true));
             Type type = new TypeToken<RewardVerified>() {
             }.getType();
             Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES).create();

@@ -8,7 +8,7 @@ import com.odysee.app.model.TwitterOauth;
 import com.odysee.app.model.lbryinc.RewardVerified;
 import com.odysee.app.tasks.RewardVerifiedHandler;
 import com.odysee.app.tasks.TaskDelegate;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONObject;
 
@@ -32,7 +32,7 @@ public class TwitterVerifyTaskDelegate extends TaskDelegate<Void, Void, RewardVe
             options.put("oauth_token", twitterOauth.getOauthToken());
             options.put("oauth_token_secret", twitterOauth.getOauthTokenSecret());
 
-            JSONObject object = (JSONObject) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("verification", "twitter_verify", options, true));
+            JSONObject object = (JSONObject) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("verification", "twitter_verify", options, true));
             Type type = new TypeToken<RewardVerified>() {
             }.getType();
             Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES).create();

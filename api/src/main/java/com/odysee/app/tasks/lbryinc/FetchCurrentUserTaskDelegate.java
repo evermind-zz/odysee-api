@@ -2,7 +2,7 @@ package com.odysee.app.tasks.lbryinc;
 
 import com.odysee.app.model.lbryinc.User;
 import com.odysee.app.tasks.TaskDelegate;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 public class FetchCurrentUserTaskDelegate extends TaskDelegate<Void, Void, User> {
     private final FetchUserTaskHandler handler;
@@ -14,7 +14,7 @@ public class FetchCurrentUserTaskDelegate extends TaskDelegate<Void, Void, User>
 
     public User doInBackground(Void... params) {
         try {
-            return LbryioAndroid.getInstance().fetchCurrentUser();
+            return LbryioJava.getInstance().fetchCurrentUser();
         } catch (Exception ex) {
             error = ex;
             return null;

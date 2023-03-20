@@ -2,7 +2,7 @@ package com.odysee.app.tasks.lbryinc;
 
 import com.odysee.app.model.lbryinc.Subscription;
 import com.odysee.app.tasks.TaskDelegate;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 public class ChannelSubscribeTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final Subscription subscription;
@@ -15,9 +15,9 @@ public class ChannelSubscribeTaskDelegate extends TaskDelegate<Void, Void, Boole
 
     public Boolean doInBackground(Void... params) {
         if (!isUnsubscribing) {
-            LbryioAndroid.getInstance().addSubscription(subscription);
+            LbryioJava.getInstance().addSubscription(subscription);
         } else {
-            LbryioAndroid.getInstance().removeSubscription(subscription);
+            LbryioJava.getInstance().removeSubscription(subscription);
         }
 
         return true;

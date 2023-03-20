@@ -8,7 +8,7 @@ import com.odysee.app.model.WalletSync;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONObject;
 
@@ -35,19 +35,19 @@ public class SyncGetTaskDelegate extends TaskDelegate<Void, Void, WalletSync> {
     public WalletSync doInBackground(Void... params) {
         try {
             password = Helper.isNullOrEmpty(password) ? "" : password;
-            JSONObject result = (JSONObject) Lbry.genericApiCall(Lbry.METHOD_WALLET_STATUS, LbryioAndroid.getInstance().AUTH_TOKEN);
+            JSONObject result = (JSONObject) Lbry.genericApiCall(Lbry.METHOD_WALLET_STATUS, LbryioJava.getInstance().AUTH_TOKEN);
             boolean isLocked = Helper.getJSONBoolean("is_locked", false, result);
             boolean unlockSuccessful =
                     !isLocked || (boolean) Lbry.authenticatedGenericApiCall(
-                            Lbry.METHOD_WALLET_UNLOCK, Lbry.buildSingleParam("password", password), LbryioAndroid.getInstance().AUTH_TOKEN);
+                            Lbry.METHOD_WALLET_UNLOCK, Lbry.buildSingleParam("password", password), LbryioJava.getInstance().AUTH_TOKEN);
             if (!unlockSuccessful) {
                 throw new WalletException("The wallet could not be unlocked with the provided password.");
             }
 
-            String hash = (String) Lbry.authenticatedGenericApiCall(Lbry.METHOD_SYNC_HASH, null, LbryioAndroid.getInstance().AUTH_TOKEN);
+            String hash = (String) Lbry.authenticatedGenericApiCall(Lbry.METHOD_SYNC_HASH, null, LbryioJava.getInstance().AUTH_TOKEN);
             try {
-                JSONObject response = (JSONObject) LbryioAndroid.getInstance().parseResponse(
-                        LbryioAndroid.getInstance().call("sync", "get", LbryioAndroid.getInstance().buildSingleParam("hash", hash), Helper.METHOD_POST, false));
+                JSONObject response = (JSONObject) LbryioJava.getInstance().parseResponse(
+                        LbryioJava.getInstance().call("sync", "get", LbryioJava.getInstance().buildSingleParam("hash", hash), Helper.METHOD_POST, false));
                 WalletSync walletSync = new WalletSync(
                         Helper.getJSONString("hash", null, response),
                         Helper.getJSONString("data", null, response),
@@ -62,7 +62,7 @@ public class SyncGetTaskDelegate extends TaskDelegate<Void, Void, WalletSync> {
                         options.put("data", walletSync.getData());
                         options.put("blocking", true);
 
-                        JSONObject syncApplyResponse = (JSONObject) Lbry.authenticatedGenericApiCall(Lbry.METHOD_SYNC_APPLY, options, LbryioAndroid.getInstance().AUTH_TOKEN);
+                        JSONObject syncApplyResponse = (JSONObject) Lbry.authenticatedGenericApiCall(Lbry.METHOD_SYNC_APPLY, options, LbryioJava.getInstance().AUTH_TOKEN);
                         syncHash = Helper.getJSONString("hash", null, syncApplyResponse);
                         syncData = Helper.getJSONString("data", null, syncApplyResponse);
                         applySyncSuccessful = true;
@@ -72,9 +72,9 @@ public class SyncGetTaskDelegate extends TaskDelegate<Void, Void, WalletSync> {
                     }
                 }
 
-                if (LbryioAndroid.getInstance().isSignedIn() && !LbryioAndroid.getInstance().userHasSyncedWallet) {
+                if (LbryioJava.getInstance().isSignedIn() && !LbryioJava.getInstance().userHasSyncedWallet) {
                     // indicate that the user owns a synced wallet (only if the user is signed in)
-                    LbryioAndroid.getInstance().userHasSyncedWallet = true;
+                    LbryioJava.getInstance().userHasSyncedWallet = true;
                 }
 
                 return walletSync;

@@ -5,7 +5,7 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +30,7 @@ public class InviteByEmailTaskDelegate extends TaskDelegate<Void, Void, Boolean>
         try {
             Map<String, String> options = new HashMap<>();
             options.put("email", email);
-            LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("user", "invite", options, Helper.METHOD_POST, false));
+            LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user", "invite", options, Helper.METHOD_POST, false));
         } catch (LbryioRequestException | LbryioResponseException ex) {
             error = ex;
             return false;

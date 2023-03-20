@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
+import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -20,7 +20,7 @@ public class FetchReferralCodeTaskDelegate extends TaskDelegate<Void, Void, Stri
     public String doInBackground(Void... params) {
         String referralCode = null;
         try {
-            JSONArray results = (JSONArray) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("user_referral_code", "list", null, false));
+            JSONArray results = (JSONArray) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user_referral_code", "list", null, false));
             if (results.length() > 0) {
                 referralCode = results.getString(0);
             }
