@@ -1,23 +1,23 @@
 package com.odysee.app.tasks;
 
-import android.os.AsyncTask;
+import com.odysee.app.utils.Helper;
 
 import java.io.BufferedReader;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import com.odysee.app.utils.Helper;
-
-public class ReadTextFileTask extends TaskDelegate<Void, Void, String> {
+public class ReadTextFileTaskDelegate extends TaskDelegate<Void, Void, String> {
     private final String filePath;
-    private Exception error;
     private final ReadTextFileHandler handler;
-    public ReadTextFileTask(String filePath, ReadTextFileHandler handler) {
+    private Exception error;
+
+    public ReadTextFileTaskDelegate(String filePath, ReadTextFileHandler handler) {
         this.filePath = filePath;
         this.handler = handler;
     }
-    protected String doInBackground(Void... params) {
+
+    public String doInBackground(Void... params) {
         StringBuilder sb = new StringBuilder();
         BufferedReader reader = null;
         try {
@@ -35,7 +35,8 @@ public class ReadTextFileTask extends TaskDelegate<Void, Void, String> {
 
         return sb.toString();
     }
-    protected void onPostExecute(String text) {
+
+    public void onPostExecute(String text) {
         if (handler != null) {
             if (!Helper.isNull(text)) {
                 handler.onSuccess(text);
@@ -47,6 +48,7 @@ public class ReadTextFileTask extends TaskDelegate<Void, Void, String> {
 
     public interface ReadTextFileHandler {
         void onSuccess(String text);
+
         void onError(Exception error);
     }
 }

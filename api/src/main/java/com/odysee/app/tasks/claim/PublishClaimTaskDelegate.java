@@ -1,7 +1,10 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -9,35 +12,27 @@ import org.json.JSONObject;
 
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.model.Claim;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-public class PublishClaimTask extends TaskDelegate<Void, Void, Claim> {
+public class PublishClaimTaskDelegate extends TaskDelegate<Void, Void, Claim> {
     private final Claim claim;
-    private final View progressView;
     private final String authToken;
     private final ClaimResultHandler handler;
     private Exception error;
 
-    public PublishClaimTask(Claim claim, View progressView, String authToken, ClaimResultHandler handler) {
+    public PublishClaimTaskDelegate(Claim claim, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
-        this.progressView = progressView;
         this.authToken = authToken;
         this.handler = handler;
     }
 
     @Override
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
 
     @Override
-    protected Claim doInBackground(Void... params) {
+    public Claim doInBackground(Void... params) {
         Map<String, Object> options = Helper.buildPublishOptions(claim);
         Claim claimResult = null;
 
@@ -61,8 +56,7 @@ public class PublishClaimTask extends TaskDelegate<Void, Void, Claim> {
     }
 
     @Override
-    protected void onPostExecute(Claim result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Claim result) {
         if (handler != null) {
             if (result != null) {
                 handler.onSuccess(result);

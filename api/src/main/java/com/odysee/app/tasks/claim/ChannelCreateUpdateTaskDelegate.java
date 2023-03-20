@@ -1,7 +1,10 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -14,36 +17,29 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.model.Claim;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-public class ChannelCreateUpdateTask extends TaskDelegate<Void, Void, Claim> {
+public class ChannelCreateUpdateTaskDelegate extends TaskDelegate<Void, Void, Claim> {
     private final Claim claim;
     private final BigDecimal deposit;
     private final boolean update;
-    private Exception error;
     private final ClaimResultHandler handler;
-    private final View progressView;
+    private Exception error;
     private String authToken;
 
-    public ChannelCreateUpdateTask(Claim claim, BigDecimal deposit, boolean update, View progressView, String authToken, ClaimResultHandler handler) {
+    public ChannelCreateUpdateTaskDelegate(Claim claim, BigDecimal deposit, boolean update, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.deposit = deposit;
         this.update = update;
-        this.progressView = progressView;
         this.authToken = authToken;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
-    protected Claim doInBackground(Void... params) {
+
+    public Claim doInBackground(Void... params) {
         Map<String, Object> options = new HashMap<>();
         if (!update) {
             options.put("name", claim.getName());
@@ -95,8 +91,7 @@ public class ChannelCreateUpdateTask extends TaskDelegate<Void, Void, Claim> {
         return claimResult;
     }
 
-    protected void onPostExecute(Claim result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Claim result) {
         if (handler != null) {
             if (result != null) {
                 handler.onSuccess(result);

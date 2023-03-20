@@ -1,46 +1,15 @@
 package com.odysee.app.tasks.localdata;
 
-import android.database.sqlite.SQLiteDatabase;
-import android.os.AsyncTask;
+import com.odysee.app.tasks.TaskDelegate;
 
-import com.odysee.app.data.DatabaseHelper;
-import com.odysee.app.model.UrlSuggestion;
-
-public class SaveUrlHistoryTask extends TaskDelegate<Void, Void, Boolean> {
-    private final DatabaseHelper dbHelper;
-    private final UrlSuggestion suggestion;
-    private final SaveUrlHistoryHandler handler;
-    private Exception error;
-
-    public SaveUrlHistoryTask(UrlSuggestion suggestion, DatabaseHelper dbHelper, SaveUrlHistoryHandler handler) {
-        this.suggestion = suggestion;
-        this.dbHelper = dbHelper;
-        this.handler = handler;
-
-    }
-    protected Boolean doInBackground(Void... params) {
-        try {
-            SQLiteDatabase db = dbHelper.getWritableDatabase();
-            DatabaseHelper.createOrUpdateUrlHistoryItem(suggestion.getText(), suggestion.getUri().toString(), suggestion.getType(), db);
-        } catch (Exception ex) {
-            error = ex;
-            return false;
-        }
-
-        return true;
-    }
-    protected void onPostExecute(Boolean result) {
-        if (handler != null) {
-            if (result) {
-                handler.onSuccess(suggestion);
-            } else {
-                handler.onError(error);
-            }
-        }
-    }
-
-    public interface SaveUrlHistoryHandler {
-        void onSuccess(UrlSuggestion item);
-        void onError(Exception error);
+/**
+ * TODO ANDROID-ONLY approved relies on android database handling
+ * <p>
+ * No code here as android only. See SaveUrlHistoryTask for the code
+ */
+public class SaveUrlHistoryTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
+    @Override
+    public Boolean doInBackground(Void... voids) {
+        return null;
     }
 }

@@ -1,8 +1,5 @@
 package com.odysee.app.tasks;
 
-import android.os.AsyncTask;
-import android.view.View;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -20,23 +17,18 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class UploadImageTask extends TaskDelegate<Void, Void, String> {
+public class UploadImageTaskDelegate extends TaskDelegate<Void, Void, String> {
     private static final String UPLOAD_CDN_ENDPOINT = "https://thumbs.odycdn.com/upload";
     private final String filePath;
-    private final View progressView;
     private final UploadThumbnailHandler handler;
     private Exception error;
 
-    public UploadImageTask(String filePath, View progressView, UploadThumbnailHandler handler) {
+    public UploadImageTaskDelegate(String filePath, UploadThumbnailHandler handler) {
         this.filePath = filePath;
-        this.progressView = progressView;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-    protected String doInBackground(Void... params) {
+    public String doInBackground(Void... params) {
         String thumbnailUrl = null;
         try {
             File file = new File(filePath);
@@ -78,8 +70,7 @@ public class UploadImageTask extends TaskDelegate<Void, Void, String> {
 
         return thumbnailUrl;
     }
-    protected void onPostExecute(String thumbnailUrl) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(String thumbnailUrl) {
         if (handler != null) {
             if (!Helper.isNullOrEmpty(thumbnailUrl)) {
                 handler.onSuccess(thumbnailUrl);

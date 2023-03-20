@@ -1,32 +1,31 @@
 package com.odysee.app.tasks.wallet;
 
-import android.os.AsyncTask;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.LbryioAndroid;
 
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class SyncSetTask extends TaskDelegate<Void, Void, String> {
-    private Exception error;
+public class SyncSetTaskDelegate extends TaskDelegate<Void, Void, String> {
     private final String oldHash;
     private final String newHash;
     private final String data;
     private final SyncTaskHandler handler;
+    private Exception error;
 
-    public SyncSetTask(String oldHash, String newHash, String data, SyncTaskHandler handler) {
+    public SyncSetTaskDelegate(String oldHash, String newHash, String data, SyncTaskHandler handler) {
         this.oldHash = oldHash;
         this.newHash = newHash;
         this.data = data;
         this.handler = handler;
     }
 
-    protected String doInBackground(Void... params) {
+    public String doInBackground(Void... params) {
         try {
             Map<String, String> options = new HashMap<>();
             options.put("old_hash", oldHash);
@@ -41,7 +40,8 @@ public class SyncSetTask extends TaskDelegate<Void, Void, String> {
             return null;
         }
     }
-    protected void onPostExecute(String hash) {
+
+    public void onPostExecute(String hash) {
         if (handler != null) {
             if (!Helper.isNullOrEmpty(hash)) {
                 handler.onSyncSetSuccess(hash);

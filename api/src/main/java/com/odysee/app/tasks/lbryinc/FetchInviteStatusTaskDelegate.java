@@ -1,7 +1,11 @@
 package com.odysee.app.tasks.lbryinc;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.model.lbryinc.Invitee;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.LbryioAndroid;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -10,27 +14,15 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.model.lbryinc.Invitee;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class FetchInviteStatusTask extends TaskDelegate<Void, Void, List<Invitee>> {
+public class FetchInviteStatusTaskDelegate extends TaskDelegate<Void, Void, List<Invitee>> {
     private final FetchInviteStatusHandler handler;
-    private final View progressView;
     private Exception error;
 
-    public FetchInviteStatusTask(View progressView, FetchInviteStatusHandler handler) {
-        this.progressView = progressView;
+    public FetchInviteStatusTaskDelegate(FetchInviteStatusHandler handler) {
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-
-    protected List<Invitee> doInBackground(Void... params) {
+    public List<Invitee> doInBackground(Void... params) {
         List<Invitee> invitees = null;
         try {
             JSONObject status = (JSONObject) LbryioAndroid.getInstance().parseResponse(LbryioAndroid.getInstance().call("user", "invite_status", null, false));
@@ -47,15 +39,15 @@ public class FetchInviteStatusTask extends TaskDelegate<Void, Void, List<Invitee
                     invitees.add(invitee);
                 }
             }
-        } catch (ClassCastException | LbryioRequestException | LbryioResponseException | JSONException ex) {
+        } catch (ClassCastException | LbryioRequestException | LbryioResponseException |
+                 JSONException ex) {
             error = ex;
         }
 
         return invitees;
     }
 
-    protected void onPostExecute(List<Invitee> invitees) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(List<Invitee> invitees) {
         if (handler != null) {
             if (invitees != null) {
                 handler.onSuccess(invitees);
@@ -67,6 +59,7 @@ public class FetchInviteStatusTask extends TaskDelegate<Void, Void, List<Invitee
 
     public interface FetchInviteStatusHandler {
         void onSuccess(List<Invitee> invitees);
+
         void onError(Exception error);
     }
 }

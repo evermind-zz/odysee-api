@@ -1,20 +1,19 @@
 package com.odysee.app.tasks;
 
-import android.os.AsyncTask;
-import android.util.Log;
+import com.odysee.app.utils.Helper;
 
 import org.json.JSONObject;
+import org.slf4j.LoggerFactory;
 
 import java.util.concurrent.TimeUnit;
 
-import com.odysee.app.utils.Helper;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class BufferEventTask extends TaskDelegate<Void, Void, Void> {
+public class BufferEventTaskDelegate extends TaskDelegate<Void, Void, Void> {
     private static final String TAG = "LbryBufferEvent";
     private static final String ENDPOINT = "https://collector-service.api.lbry.tv/api/v1/events/video";
 
@@ -23,8 +22,9 @@ public class BufferEventTask extends TaskDelegate<Void, Void, Void> {
     private final long streamDuration;
     private final long streamPosition;
     private final long bufferDuration;
+    private final org.slf4j.Logger log = LoggerFactory.getLogger(BufferEventTaskDelegate.class);
 
-    public BufferEventTask(String streamUrl, long streamDuration, long streamPosition, long bufferDuration, String userIdHash) {
+    public BufferEventTaskDelegate(String streamUrl, long streamDuration, long streamPosition, long bufferDuration, String userIdHash) {
         this.streamUrl = streamUrl;
         this.bufferDuration = bufferDuration;
         this.streamDuration = streamDuration;
@@ -32,7 +32,7 @@ public class BufferEventTask extends TaskDelegate<Void, Void, Void> {
         this.userIdHash = userIdHash;
     }
 
-    protected Void doInBackground(Void... params) {
+    public Void doInBackground(Void... params) {
         JSONObject requestBody = new JSONObject();
         JSONObject data = new JSONObject();
         try {
@@ -47,7 +47,7 @@ public class BufferEventTask extends TaskDelegate<Void, Void, Void> {
             requestBody.put("data", data);
 
             RequestBody body = RequestBody.create(requestBody.toString(), Helper.JSON_MEDIA_TYPE);
-            Request request =  new Request.Builder().url(ENDPOINT).post(body).build();
+            Request request = new Request.Builder().url(ENDPOINT).post(body).build();
             OkHttpClient client = new OkHttpClient.Builder().
                     writeTimeout(60, TimeUnit.SECONDS).
                     readTimeout(60, TimeUnit.SECONDS).
@@ -60,10 +60,10 @@ public class BufferEventTask extends TaskDelegate<Void, Void, Void> {
                 responseString = resBody.string();
             }
             response.close();
-            Log.d(TAG, String.format("buffer event sent: %s", responseString));
+            log.debug(TAG, String.format("buffer event sent: %s", responseString));
         } catch (Exception ex) {
             // we don't want to fail if a buffer event fails to register
-            Log.d(TAG, String.format("buffer event log failed: %s", ex.getMessage()), ex);
+            log.debug(TAG, String.format("buffer event log failed: %s", ex.getMessage()), ex);
         }
 
         return null;

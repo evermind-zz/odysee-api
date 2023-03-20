@@ -1,35 +1,32 @@
 package com.odysee.app.tasks.verification;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.tasks.GenericTaskHandler;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.LbryioAndroid;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.tasks.GenericTaskHandler;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class EmailNewTask extends TaskDelegate<Void, Void, Boolean> {
+public class EmailNewTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final String email;
-    private final View progressView;
     private final EmailNewHandler handler;
     private Exception error;
 
-    public EmailNewTask(String email, View progressView, EmailNewHandler handler) {
+    public EmailNewTaskDelegate(String email, EmailNewHandler handler) {
         this.email = email;
-        this.progressView = progressView;
         this.handler = handler;
     }
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
-    protected Boolean doInBackground(Void... params) {
+
+    public Boolean doInBackground(Void... params) {
         try {
             Map<String, String> options = new HashMap<>();
             options.put("email", email);
@@ -62,8 +59,8 @@ public class EmailNewTask extends TaskDelegate<Void, Void, Boolean> {
 
         return true;
     }
-    protected void onPostExecute(Boolean result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+
+    public void onPostExecute(Boolean result) {
         if (handler != null) {
             if (result) {
                 handler.onSuccess();

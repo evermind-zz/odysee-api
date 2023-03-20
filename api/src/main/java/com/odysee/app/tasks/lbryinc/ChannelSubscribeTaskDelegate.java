@@ -1,69 +1,25 @@
 package com.odysee.app.tasks.lbryinc;
 
-import android.content.Context;
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteException;
-import android.os.AsyncTask;
-
-import com.odysee.app.MainActivity;
-import com.odysee.app.data.DatabaseHelper;
 import com.odysee.app.model.lbryinc.Subscription;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class ChannelSubscribeTask extends TaskDelegate<Void, Void, Boolean> {
-    private final Context context;
-    private final String channelClaimId;
+public class ChannelSubscribeTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final Subscription subscription;
-    private final ChannelSubscribeHandler handler;
-    private Exception error;
     private final boolean isUnsubscribing;
 
-    public ChannelSubscribeTask(Context context, String channelClaimId, Subscription subscription, boolean isUnsubscribing, ChannelSubscribeHandler handler) {
-        this.context = context;
-        this.channelClaimId = channelClaimId;
+    public ChannelSubscribeTaskDelegate(Subscription subscription, boolean isUnsubscribing) {
         this.subscription = subscription;
-        this.handler = handler;
         this.isUnsubscribing = isUnsubscribing;
     }
-    protected Boolean doInBackground(Void... params) {
-        SQLiteDatabase db = null;
-        try {
-            // Save to (or delete from) local store
-            if (context instanceof MainActivity) {
-                db = MainActivity.getDatabaseHelper().getWritableDatabase();
-            }
-            if (db != null) {
-                if (!isUnsubscribing) {
-                    DatabaseHelper.createOrUpdateSubscription(subscription, db);
-                } else {
-                    DatabaseHelper.deleteSubscription(subscription, db);
-                }
-            }
 
-            if (!isUnsubscribing) {
-                LbryioAndroid.getInstance().addSubscription(subscription);
-            } else {
-                LbryioAndroid.getInstance().removeSubscription(subscription);
-            }
-        } catch (SQLiteException ex) {
-            error = ex;
-            return false;
+    public Boolean doInBackground(Void... params) {
+        if (!isUnsubscribing) {
+            LbryioAndroid.getInstance().addSubscription(subscription);
+        } else {
+            LbryioAndroid.getInstance().removeSubscription(subscription);
         }
 
         return true;
-    }
-    protected void onPostExecute(Boolean success) {
-        if (handler != null) {
-            if (success) {
-                handler.onSuccess();
-            } else {
-                handler.onError(error);
-            }
-        }
-    }
-
-    public interface ChannelSubscribeHandler {
-        void onSuccess();
-        void onError(Exception exception);
     }
 }

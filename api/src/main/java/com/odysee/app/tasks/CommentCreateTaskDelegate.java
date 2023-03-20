@@ -1,40 +1,32 @@
 package com.odysee.app.tasks;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.model.Comment;
+import com.odysee.app.utils.Comments;
+import com.odysee.app.utils.Helper;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.model.Comment;
-import com.odysee.app.utils.Comments;
-import com.odysee.app.utils.Helper;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class CommentCreateTask extends TaskDelegate<Void, Void, Comment> {
+public class CommentCreateTaskDelegate extends TaskDelegate<Void, Void, Comment> {
     private final Comment comment;
-    private String authToken;
-    private final View progressView;
     private final CommentCreateWithTipHandler handler;
+    private String authToken;
     private Exception error;
 
-    public CommentCreateTask(Comment comment, View progressView, CommentCreateWithTipHandler handler) {
+    public CommentCreateTaskDelegate(Comment comment, CommentCreateWithTipHandler handler) {
         this.comment = comment;
-        this.progressView = progressView;
         this.handler = handler;
     }
 
-    public CommentCreateTask(Comment comment, String authToken, View progressView, CommentCreateWithTipHandler handler) {
-        this(comment, progressView, handler);
+    public CommentCreateTaskDelegate(Comment comment, String authToken, CommentCreateWithTipHandler handler) {
+        this(comment, handler);
         this.authToken = authToken;
-    }
-
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
     }
 
     public Comment doInBackground(Void... params) {
@@ -84,8 +76,7 @@ public class CommentCreateTask extends TaskDelegate<Void, Void, Comment> {
         return createdComment;
     }
 
-    protected void onPostExecute(Comment createdComment) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Comment createdComment) {
         if (handler != null) {
             if (createdComment != null) {
                 handler.onSuccess(createdComment);
@@ -97,6 +88,7 @@ public class CommentCreateTask extends TaskDelegate<Void, Void, Comment> {
 
     public interface CommentCreateWithTipHandler {
         void onSuccess(Comment createdComment);
+
         void onError(Exception error);
     }
 }

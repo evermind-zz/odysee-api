@@ -1,7 +1,10 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -12,36 +15,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.model.Claim;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-public class PurchaseListTask extends TaskDelegate<Void, Void, List<Claim>> {
+public class PurchaseListTaskDelegate extends TaskDelegate<Void, Void, List<Claim>> {
+    private final ClaimSearchResultHandler handler;
     private String claimId;
     private int page;
     private int pageSize;
-    private final ClaimSearchResultHandler handler;
-    private final View progressView;
     private Exception error;
 
-    public PurchaseListTask(String claimId, View progressView, ClaimSearchResultHandler handler) {
+    public PurchaseListTaskDelegate(String claimId, ClaimSearchResultHandler handler) {
         this.claimId = claimId;
-        this.progressView = progressView;
         this.handler = handler;
     }
 
-    public PurchaseListTask(int page, int pageSize, View progressView, ClaimSearchResultHandler handler) {
+    public PurchaseListTaskDelegate(int page, int pageSize, ClaimSearchResultHandler handler) {
         this.page = page;
         this.pageSize = pageSize;
-        this.progressView = progressView;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-    protected List<Claim> doInBackground(Void... params) {
+    public List<Claim> doInBackground(Void... params) {
         List<Claim> claims = null;
         try {
             Map<String, Object> options = new HashMap<>();
@@ -72,8 +64,8 @@ public class PurchaseListTask extends TaskDelegate<Void, Void, List<Claim>> {
 
         return claims;
     }
-    protected void onPostExecute(List<Claim> claims) {
-        Helper.setViewVisibility(progressView, View.GONE);
+
+    public void onPostExecute(List<Claim> claims) {
         if (handler != null) {
             if (claims != null) {
                 handler.onSuccess(claims, claims.size() < pageSize);

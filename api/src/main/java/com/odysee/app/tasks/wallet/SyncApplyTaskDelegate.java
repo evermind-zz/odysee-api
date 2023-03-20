@@ -1,45 +1,36 @@
 package com.odysee.app.tasks.wallet;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
+import com.odysee.app.utils.LbryioAndroid;
 
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class SyncApplyTask extends TaskDelegate<Void, Void, Boolean> {
+public class SyncApplyTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
+    private final String password;
+    private final SyncTaskHandler handler;
     // flag to indicate if this sync_apply is to fetch wallet data or apply data
     private boolean fetch;
     private Exception error;
-    private final String password;
     private String data;
-    private View progressView;
-    private final SyncTaskHandler handler;
-
     private String syncHash;
     private String syncData;
 
-    public SyncApplyTask(boolean fetch, String password, SyncTaskHandler handler) {
+    public SyncApplyTaskDelegate(boolean fetch, String password, SyncTaskHandler handler) {
         this.fetch = fetch;
         this.password = password;
         this.handler = handler;
     }
 
-    public SyncApplyTask(String password, String data, View progressView, SyncTaskHandler handler) {
+    public SyncApplyTaskDelegate(String password, String data, SyncTaskHandler handler) {
         this.password = password;
         this.data = data;
-        this.progressView = progressView;
         this.handler = handler;
-    }
-
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
     }
 
     public Boolean doInBackground(Void... params) {
@@ -62,8 +53,7 @@ public class SyncApplyTask extends TaskDelegate<Void, Void, Boolean> {
         return true;
     }
 
-    protected void onPostExecute(Boolean result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Boolean result) {
         if (handler != null) {
             if (result) {
                 handler.onSyncApplySuccess(syncHash, syncData);

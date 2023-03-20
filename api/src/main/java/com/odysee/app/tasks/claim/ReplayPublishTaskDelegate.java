@@ -1,7 +1,10 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.LbryResponseException;
+import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -12,46 +15,37 @@ import java.net.URL;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import com.odysee.app.exceptions.LbryResponseException;
-import com.odysee.app.model.Claim;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class ReplayPublishTask extends TaskDelegate<Void, Void, Claim> {
+public class ReplayPublishTaskDelegate extends TaskDelegate<Void, Void, Claim> {
     private static final String PUBLISH_ENDPOINT = "https://publish.na-backend.odysee.com/v1";
 
     private final Claim claim;
     private final String remoteUrl;
-    private final View progressView;
     private final String authToken;
     private final ClaimResultHandler handler;
     private Exception error;
 
-    public ReplayPublishTask(Claim claim, String remoteUrl, View progressView, String authToken, ClaimResultHandler handler) {
+    public ReplayPublishTaskDelegate(Claim claim, String remoteUrl, String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.remoteUrl = remoteUrl;
-        this.progressView = progressView;
         this.authToken = authToken;
         this.handler = handler;
     }
 
     @Override
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
 
     @Override
-    protected Claim doInBackground(Void... params) {
+    public Claim doInBackground(Void... params) {
         Map<String, Object> options = Helper.buildPublishOptions(claim);
         Claim claimResult = null;
 
@@ -103,8 +97,7 @@ public class ReplayPublishTask extends TaskDelegate<Void, Void, Claim> {
     }
 
     @Override
-    protected void onPostExecute(Claim result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Claim result) {
         if (handler != null) {
             if (result != null) {
                 handler.onSuccess(result);

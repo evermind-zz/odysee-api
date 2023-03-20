@@ -1,40 +1,33 @@
 package com.odysee.app.tasks.file;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.model.LbryFile;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Lbry;
 
 import java.util.List;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.model.LbryFile;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-public class FileListTask extends TaskDelegate<Void, Void, List<LbryFile>> {
+public class FileListTaskDelegate extends TaskDelegate<Void, Void, List<LbryFile>> {
     private final String claimId;
+    private final FileListResultHandler handler;
     private boolean downloads;
     private int page;
     private int pageSize;
-    private final FileListResultHandler handler;
-    private final View progressView;
     private ApiCallException error;
 
-    public FileListTask(int page, int pageSize, boolean downloads, View progressView, FileListResultHandler handler) {
-        this(null, progressView, handler);
+    public FileListTaskDelegate(int page, int pageSize, boolean downloads, FileListResultHandler handler) {
+        this(null, handler);
         this.page = page;
         this.pageSize = pageSize;
         this.downloads = downloads;
     }
 
-    public FileListTask(String claimId, View progressView, FileListResultHandler handler) {
+    public FileListTaskDelegate(String claimId, FileListResultHandler handler) {
         this.claimId = claimId;
-        this.progressView = progressView;
         this.handler = handler;
     }
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-    protected List<LbryFile> doInBackground(Void... params) {
+
+    public List<LbryFile> doInBackground(Void... params) {
         try {
             return Lbry.fileList(claimId, downloads, page, pageSize);
         } catch (ApiCallException ex) {
@@ -42,8 +35,8 @@ public class FileListTask extends TaskDelegate<Void, Void, List<LbryFile>> {
             return null;
         }
     }
-    protected void onPostExecute(List<LbryFile> files) {
-        Helper.setViewVisibility(progressView, View.GONE);
+
+    public void onPostExecute(List<LbryFile> files) {
         if (handler != null) {
             if (files != null) {
                 handler.onSuccess(files, files.size() < pageSize);
@@ -55,6 +48,7 @@ public class FileListTask extends TaskDelegate<Void, Void, List<LbryFile>> {
 
     public interface FileListResultHandler {
         void onSuccess(List<LbryFile> files, boolean hasReachedEnd);
+
         void onError(Exception error);
     }
 }

@@ -1,45 +1,15 @@
 package com.odysee.app.tasks.localdata;
 
-import android.database.sqlite.SQLiteDatabase;
-import android.os.AsyncTask;
+import com.odysee.app.tasks.TaskDelegate;
 
-import com.odysee.app.data.DatabaseHelper;
-import com.odysee.app.model.ViewHistory;
-
-public class SaveViewHistoryTask extends TaskDelegate<Void, Void, Boolean> {
-    private final DatabaseHelper dbHelper;
-    private final ViewHistory history;
-    private final SaveViewHistoryHandler handler;
-    private Exception error;
-
-    public SaveViewHistoryTask(ViewHistory history, DatabaseHelper dbHelper, SaveViewHistoryHandler handler) {
-        this.history = history;
-        this.dbHelper = dbHelper;
-        this.handler = handler;
-    }
-    protected Boolean doInBackground(Void... params) {
-        try {
-            SQLiteDatabase db = dbHelper.getWritableDatabase();
-            DatabaseHelper.createOrUpdateViewHistoryItem(history, db);
-        } catch (Exception ex) {
-            error = ex;
-            return false;
-        }
-
-        return true;
-    }
-    protected void onPostExecute(Boolean result) {
-        if (handler != null) {
-            if (result) {
-                handler.onSuccess(history);
-            } else {
-                handler.onError(error);
-            }
-        }
-    }
-
-    public interface SaveViewHistoryHandler {
-        void onSuccess(ViewHistory item);
-        void onError(Exception error);
+/**
+ * TODO ANDROID-ONLY approved -> sqlite database - is android only
+ * <p>
+ * body of class will be empty as this is android only. See SaveViewHistoryTask for possible content
+ */
+public class SaveViewHistoryTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
+    @Override
+    public Boolean doInBackground(Void... voids) {
+        return null;
     }
 }

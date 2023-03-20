@@ -1,6 +1,14 @@
 package com.odysee.app.tasks.lbryinc;
 
-import android.os.AsyncTask;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.model.Claim;
+import com.odysee.app.model.lbryinc.Reward;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
+import com.odysee.app.utils.LbryioAndroid;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -9,32 +17,23 @@ import org.json.JSONObject;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.model.Claim;
-import com.odysee.app.model.lbryinc.Reward;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class ClaimRewardTask extends TaskDelegate<Void, Void, String> {
+public class ClaimRewardTaskDelegate extends TaskDelegate<Void, Void, String> {
 
     private final String type;
     private final String rewardCode;
-    private double amountClaimed;
     private final String authToken;
     private final ClaimRewardHandler handler;
+    private double amountClaimed;
     private Exception error;
 
-    public ClaimRewardTask(String type, String rewardCode, String authToken, ClaimRewardHandler handler) {
+    public ClaimRewardTaskDelegate(String type, String rewardCode, String authToken, ClaimRewardHandler handler) {
         this.type = type;
         this.rewardCode = rewardCode;
         this.authToken = authToken;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
+    public void onPreExecute() {
     }
 
     public String doInBackground(Void... params) {
@@ -70,14 +69,15 @@ public class ClaimRewardTask extends TaskDelegate<Void, Void, String> {
                 amountClaimed = Helper.getJSONDouble("reward_amount", 0, reward);
                 message = Helper.getJSONString("reward_notification", "", reward);
             }
-        } catch (ApiCallException | JSONException | LbryioRequestException | LbryioResponseException ex) {
+        } catch (ApiCallException | JSONException | LbryioRequestException |
+                 LbryioResponseException ex) {
             error = ex;
         }
 
         return message;
     }
 
-    protected void onPostExecute(String message) {
+    public void onPostExecute(String message) {
         if (handler != null) {
             if (message != null) {
                 handler.onSuccess(amountClaimed, message);
@@ -106,6 +106,7 @@ public class ClaimRewardTask extends TaskDelegate<Void, Void, String> {
 
     public interface ClaimRewardHandler {
         void onSuccess(double amountClaimed, String message);
+
         void onError(Exception error);
     }
 }

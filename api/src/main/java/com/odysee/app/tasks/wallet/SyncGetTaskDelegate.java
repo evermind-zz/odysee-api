@@ -1,46 +1,38 @@
 package com.odysee.app.tasks.wallet;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.exceptions.WalletException;
+import com.odysee.app.model.WalletSync;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
+import com.odysee.app.utils.LbryioAndroid;
 
 import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.exceptions.WalletException;
-import com.odysee.app.model.WalletSync;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class SyncGetTask extends TaskDelegate<Void, Void, WalletSync> {
+public class SyncGetTaskDelegate extends TaskDelegate<Void, Void, WalletSync> {
 
     private final boolean applySyncChanges;
+    private final SyncTaskHandler handler;
     private boolean applySyncSuccessful;
     private Exception error;
     private Exception syncApplyError;
     private String password;
-    private final SyncTaskHandler handler;
-    private final View progressView;
-
     private String syncHash;
     private String syncData;
 
-    public SyncGetTask(String password, boolean applySyncChanges, View progressView, SyncTaskHandler handler) {
+    public SyncGetTaskDelegate(String password, boolean applySyncChanges, SyncTaskHandler handler) {
         this.password = password;
-        this.progressView = progressView;
         this.applySyncChanges = applySyncChanges;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-    protected WalletSync doInBackground(Void... params) {
+    public WalletSync doInBackground(Void... params) {
         try {
             password = Helper.isNullOrEmpty(password) ? "" : password;
             JSONObject result = (JSONObject) Lbry.genericApiCall(Lbry.METHOD_WALLET_STATUS, LbryioAndroid.getInstance().AUTH_TOKEN);
@@ -90,13 +82,14 @@ public class SyncGetTask extends TaskDelegate<Void, Void, WalletSync> {
                 // wallet sync data doesn't exist
                 return null;
             }
-        } catch (ApiCallException | WalletException | ClassCastException | LbryioRequestException ex) {
+        } catch (ApiCallException | WalletException | ClassCastException |
+                 LbryioRequestException ex) {
             error = ex;
             return null;
         }
     }
-    protected void onPostExecute(WalletSync result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+
+    public void onPostExecute(WalletSync result) {
         if (handler != null) {
             if (result != null) {
                 handler.onSyncGetSuccess(result);

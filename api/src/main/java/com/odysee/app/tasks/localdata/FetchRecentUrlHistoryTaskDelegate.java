@@ -1,37 +1,18 @@
 package com.odysee.app.tasks.localdata;
 
-import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteException;
-import android.os.AsyncTask;
+import com.odysee.app.model.UrlSuggestion;
+import com.odysee.app.tasks.TaskDelegate;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import com.odysee.app.data.DatabaseHelper;
-import com.odysee.app.model.UrlSuggestion;
-
-public class FetchRecentUrlHistoryTask extends TaskDelegate<Void, Void, List<UrlSuggestion>> {
-    private final DatabaseHelper dbHelper;
-    private final FetchRecentUrlHistoryHandler handler;
-    public FetchRecentUrlHistoryTask(DatabaseHelper dbHelper, FetchRecentUrlHistoryHandler handler) {
-        this.dbHelper = dbHelper;
-        this.handler = handler;
-    }
-    protected List<UrlSuggestion> doInBackground(Void... params) {
-        try {
-            SQLiteDatabase db = dbHelper.getReadableDatabase();
-            return DatabaseHelper.getRecentHistory(db);
-        } catch (SQLiteException ex) {
-            return new ArrayList<>();
-        }
-    }
-    protected void onPostExecute(List<UrlSuggestion> recentHistory) {
-        if (handler != null) {
-            handler.onSuccess(recentHistory);
-        }
-    }
-
-    public interface FetchRecentUrlHistoryHandler {
-        void onSuccess(List<UrlSuggestion> recentHistory);
+/**
+ * TODO ANDROID-ONLY approved -> relies on android database handling
+ * <p>
+ * empty body as android only. See FetchRecentUrlHistoryTask
+ */
+public class FetchRecentUrlHistoryTaskDelegate extends TaskDelegate<Void, Void, List<UrlSuggestion>> {
+    @Override
+    public List<UrlSuggestion> doInBackground(Void... voids) {
+        return null;
     }
 }

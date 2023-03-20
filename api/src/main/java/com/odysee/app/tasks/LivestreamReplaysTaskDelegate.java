@@ -1,12 +1,9 @@
 package com.odysee.app.tasks;
 
-import android.os.AsyncTask;
-import android.view.View;
-
 import com.odysee.app.exceptions.ApiCallException;
 import com.odysee.app.model.Claim;
 import com.odysee.app.model.LivestreamReplay;
-import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.HelperAndroid;
 import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
@@ -24,34 +21,27 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 
-public class LivestreamReplaysTask extends TaskDelegate<Void, Void, List<LivestreamReplay>> {
+public class LivestreamReplaysTaskDelegate extends TaskDelegate<Void, Void, List<LivestreamReplay>> {
     private static final String ODYSEE_LIVESTREAM_REPLAYS_LIST_API = "https://api.odysee.live/replays/list?channel_claim_id=%s&signature=%s&signature_ts=%s&channel_name=%s";
 
     private final Claim channel;
-    private final View progressView;
     private final String authToken;
     private final LivestreamReplaysResultHandler handler;
     private Exception error;
 
-    public LivestreamReplaysTask(Claim channel, View progressView, String token, LivestreamReplaysResultHandler handler) {
+    public LivestreamReplaysTaskDelegate(Claim channel, String token, LivestreamReplaysResultHandler handler) {
         this.channel = channel;
-        this.progressView = progressView;
         this.authToken = token;
         this.handler = handler;
     }
 
     @Override
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
-    }
-
-    @Override
-    protected List<LivestreamReplay> doInBackground(Void... params) {
+    public List<LivestreamReplay> doInBackground(Void... params) {
         try {
             // Sign channel data
             Map<String, Object> options = new HashMap<>(2);
             options.put("channel_id", channel.getClaimId());
-            options.put("hexdata", Helper.toHexString(channel.getName()));
+            options.put("hexdata", HelperAndroid.toHexString(channel.getName()));
 
             JSONObject result = (JSONObject) Lbry.authenticatedGenericApiCall(
                     "channel_sign", options, authToken);
@@ -93,8 +83,7 @@ public class LivestreamReplaysTask extends TaskDelegate<Void, Void, List<Livestr
     }
 
     @Override
-    protected void onPostExecute(List<LivestreamReplay> replays) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(List<LivestreamReplay> replays) {
         if (handler != null) {
             if (replays != null) {
                 handler.onSuccess(replays);

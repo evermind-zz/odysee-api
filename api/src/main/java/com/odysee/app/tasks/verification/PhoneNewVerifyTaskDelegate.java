@@ -1,39 +1,36 @@
 package com.odysee.app.tasks.verification;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.LbryioRequestException;
+import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.tasks.GenericTaskHandler;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.LbryioAndroid;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import com.odysee.app.exceptions.LbryioRequestException;
-import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.tasks.GenericTaskHandler;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioAndroid;
-
-public class PhoneNewVerifyTask extends TaskDelegate<Void, Void, Boolean> {
+public class PhoneNewVerifyTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final String countryCode;
     private final String phoneNumber;
     private final String verificationCode;
-    private final View progressView;
     private final GenericTaskHandler handler;
     private Exception error;
 
-    public PhoneNewVerifyTask(String countryCode, String phoneNumber, String verificationCode, View progressView, GenericTaskHandler handler) {
+    public PhoneNewVerifyTaskDelegate(String countryCode, String phoneNumber, String verificationCode, GenericTaskHandler handler) {
         this.countryCode = countryCode;
         this.phoneNumber = phoneNumber;
         this.verificationCode = verificationCode;
-        this.progressView = progressView;
         this.handler = handler;
     }
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
-    protected Boolean doInBackground(Void... params) {
+
+    public Boolean doInBackground(Void... params) {
         try {
             boolean isVerify = !Helper.isNullOrEmpty(verificationCode);
             Map<String, String> options = new HashMap<>();
@@ -52,8 +49,8 @@ public class PhoneNewVerifyTask extends TaskDelegate<Void, Void, Boolean> {
 
         return true;
     }
-    protected void onPostExecute(Boolean result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+
+    public void onPostExecute(Boolean result) {
         if (handler != null) {
             if (result) {
                 handler.onSuccess();

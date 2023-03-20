@@ -1,7 +1,8 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
+import com.odysee.app.exceptions.ApiCallException;
+import com.odysee.app.tasks.TaskDelegate;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONObject;
 
@@ -10,28 +11,18 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.odysee.app.exceptions.ApiCallException;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
-
-public class AbandonChannelTask extends TaskDelegate<Void, Void, Boolean> {
+public class AbandonChannelTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final List<String> claimIds;
+    private final AbandonHandler handler;
     private List<String> successfulClaimIds;
     private List<String> failedClaimIds;
     private List<Exception> failedExceptions;
-    private final View progressView;
-    private final AbandonHandler handler;
     private String authToken;
 
-    public AbandonChannelTask(List<String> claimIds, View progressView, String authToken, AbandonHandler handler) {
+    public AbandonChannelTaskDelegate(List<String> claimIds, String authToken, AbandonHandler handler) {
         this.claimIds = claimIds;
-        this.progressView = progressView;
         this.authToken = authToken;
         this.handler = handler;
-    }
-
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
     }
 
     public Boolean doInBackground(Void... params) {
@@ -55,8 +46,7 @@ public class AbandonChannelTask extends TaskDelegate<Void, Void, Boolean> {
         return true;
     }
 
-    protected void onPostExecute(Boolean result) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Boolean result) {
         if (handler != null) {
             handler.onComplete(successfulClaimIds, failedClaimIds, failedExceptions);
         }

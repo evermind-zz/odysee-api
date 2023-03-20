@@ -1,23 +1,22 @@
 package com.odysee.app.tasks.verification;
 
-import android.os.AsyncTask;
-
 import com.odysee.app.model.TwitterOauth;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.tasks.TwitterOauthHandler;
 import com.odysee.app.utils.Helper;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
-public class TwitterAccessTokenTask extends TaskDelegate<Void, Void, String> {
+public class TwitterAccessTokenTaskDelegate extends TaskDelegate<Void, Void, String> {
     private static final String ENDPOINT = "https://api.twitter.com/oauth/access_token";
-
-    private Exception error;
     private final String oauthParams;
     private final TwitterOauthHandler handler;
+    private Exception error;
 
-    public TwitterAccessTokenTask(String oauthParams, TwitterOauthHandler handler) {
+    public TwitterAccessTokenTaskDelegate(String oauthParams, TwitterOauthHandler handler) {
         this.oauthParams = oauthParams;
         this.handler = handler;
     }
@@ -37,7 +36,7 @@ public class TwitterAccessTokenTask extends TaskDelegate<Void, Void, String> {
         }
     }
 
-    protected void onPostExecute(String response) {
+    public void onPostExecute(String response) {
         if (!Helper.isNullOrEmpty(response)) {
             String[] pairs = response.split("&");
             TwitterOauth twitterOauth = new TwitterOauth();

@@ -1,21 +1,18 @@
 package com.odysee.app.tasks.lbryinc;
 
-import android.content.Context;
-import android.os.AsyncTask;
-
 import com.odysee.app.model.lbryinc.User;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class FetchCurrentUserTask extends TaskDelegate<Void, Void, User> {
-    private final Context context;
-    private Exception error;
+public class FetchCurrentUserTaskDelegate extends TaskDelegate<Void, Void, User> {
     private final FetchUserTaskHandler handler;
+    private Exception error;
 
-    public FetchCurrentUserTask(Context context, FetchUserTaskHandler handler) {
-        this.context = context;
+    public FetchCurrentUserTaskDelegate(FetchUserTaskHandler handler) {
         this.handler = handler;
     }
-    protected User doInBackground(Void... params) {
+
+    public User doInBackground(Void... params) {
         try {
             return LbryioAndroid.getInstance().fetchCurrentUser();
         } catch (Exception ex) {
@@ -24,7 +21,7 @@ public class FetchCurrentUserTask extends TaskDelegate<Void, Void, User> {
         }
     }
 
-    protected void onPostExecute(User result) {
+    public void onPostExecute(User result) {
         if (handler != null) {
             if (result != null) {
                 handler.onSuccess(result);
@@ -36,6 +33,7 @@ public class FetchCurrentUserTask extends TaskDelegate<Void, Void, User> {
 
     public interface FetchUserTaskHandler {
         void onSuccess(User user);
+
         void onError(Exception error);
     }
 }

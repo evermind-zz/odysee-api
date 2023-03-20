@@ -1,10 +1,10 @@
 package com.odysee.app.tasks;
 
-import static java.util.stream.Collectors.groupingBy;
-
-import android.os.AsyncTask;
-import android.view.View;
-import android.widget.ProgressBar;
+import com.odysee.app.exceptions.LbryResponseException;
+import com.odysee.app.model.Comment;
+import com.odysee.app.utils.Comments;
+import com.odysee.app.utils.Helper;
+import com.odysee.app.utils.Lbry;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -17,33 +17,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.odysee.app.exceptions.LbryResponseException;
-import com.odysee.app.model.Comment;
-import com.odysee.app.utils.Comments;
-import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.Lbry;
+import static java.util.stream.Collectors.groupingBy;
 
-public class CommentListTask extends TaskDelegate<Void, Void, List<Comment>> {
+public class CommentListTaskDelegate extends TaskDelegate<Void, Void, List<Comment>> {
     private final int page;
     private final int pageSize;
     private final String claim;
-    private final ProgressBar progressBar;
     private final CommentListHandler handler;
     private Exception error;
 
-    public CommentListTask(int page, int pageSize, String claim, ProgressBar progressBar, CommentListHandler handler) {
+    public CommentListTaskDelegate(int page, int pageSize, String claim, CommentListHandler handler) {
         this.page = page;
         this.pageSize = pageSize;
         this.claim = claim;
-        this.progressBar = progressBar;
         this.handler = handler;
     }
 
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressBar, View.VISIBLE);
-    }
-
-    protected List<Comment> doInBackground(Void... voids) {
+    public List<Comment> doInBackground(Void... voids) {
         List<Comment> comments = new ArrayList<>();
 
         try {
@@ -93,8 +83,7 @@ public class CommentListTask extends TaskDelegate<Void, Void, List<Comment>> {
         return comments;
     }
 
-    protected void onPostExecute(List<Comment> comments) {
-        Helper.setViewVisibility(progressBar, View.GONE);
+    public void onPostExecute(List<Comment> comments) {
         if (handler != null) {
             if (comments != null) {
                 handler.onSuccess(comments, comments.size() < pageSize);

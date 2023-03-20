@@ -1,31 +1,27 @@
 package com.odysee.app.tasks.verification;
 
-import android.content.Context;
-import android.os.AsyncTask;
-
 import com.odysee.app.exceptions.AuthTokenInvalidatedException;
 import com.odysee.app.model.lbryinc.User;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class CheckUserEmailVerifiedTask extends TaskDelegate<Void, Void, Boolean> {
-    private final Context context;
+public class CheckUserEmailVerifiedTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final CheckUserEmailVerifiedHandler handler;
 
-    public CheckUserEmailVerifiedTask(Context context, CheckUserEmailVerifiedHandler handler) {
-        this.context = context;
+    public CheckUserEmailVerifiedTaskDelegate(CheckUserEmailVerifiedHandler handler) {
         this.handler = handler;
     }
 
-    protected Boolean doInBackground(Void... params) {
+    public Boolean doInBackground(Void... params) {
         try {
             User user = LbryioAndroid.getInstance().fetchCurrentUser();
             return user != null && user.isHasVerifiedEmail();
         } catch (AuthTokenInvalidatedException ex) {
-            return  false;
+            return false;
         }
     }
 
-    protected void onPostExecute(Boolean result) {
+    public void onPostExecute(Boolean result) {
         if (handler != null && result) {
             // we only care if the user has actually verified their email
             handler.onUserEmailVerified();

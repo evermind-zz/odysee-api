@@ -1,21 +1,20 @@
 package com.odysee.app.tasks.lbryinc;
 
-import android.os.AsyncTask;
-
 import java.util.HashMap;
 import java.util.Map;
 
 import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.LbryioAndroid;
 
-public class LogPublishTask extends TaskDelegate<Void, Void, Void> {
+public class LogPublishTaskDelegate extends TaskDelegate<Void, Void, Void> {
     private final Claim claimResult;
-    public LogPublishTask(Claim claimResult) {
+    public LogPublishTaskDelegate(Claim claimResult) {
         this.claimResult = claimResult;
     }
-    protected Void doInBackground(Void... params) {
+    public Void doInBackground(Void... params) {
         try {
             Map<String, String> options = new HashMap<>();
             options.put("uri", claimResult.getPermanentUrl());

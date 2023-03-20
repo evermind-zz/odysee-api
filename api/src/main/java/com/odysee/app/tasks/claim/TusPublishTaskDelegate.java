@@ -1,10 +1,8 @@
 package com.odysee.app.tasks.claim;
 
-import android.os.AsyncTask;
-import android.view.View;
-
 import com.odysee.app.exceptions.LbryResponseException;
 import com.odysee.app.model.Claim;
+import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbry;
 
@@ -14,13 +12,8 @@ import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
-import java.math.BigDecimal;
 import java.net.URL;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -35,36 +28,33 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 // Due to the TusExecutor callback, result is saved in claimResult
-// instead of returning through AsyncTask methods.
-public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
+// instead of returning through AsyncTask/TaskDelegate methods.
+public class TusPublishTaskDelegate extends TaskDelegate<Void, Void, Void> {
     private final Claim claim;
     private final String filePath;
-    private final View progressView;
     private final String authToken;
     private final ClaimResultHandler handler;
 
     private Exception error;
     private Claim claimResult;
 
-    public TusPublishTask(Claim claim, String filePath, View progressView,
-                          String authToken, ClaimResultHandler handler) {
+    public TusPublishTaskDelegate(Claim claim, String filePath,
+                                  String authToken, ClaimResultHandler handler) {
         this.claim = claim;
         this.filePath = filePath;
-        this.progressView = progressView;
         this.authToken = authToken;
         this.handler = handler;
     }
 
     @Override
-    protected void onPreExecute() {
-        Helper.setViewVisibility(progressView, View.VISIBLE);
+    public void onPreExecute() {
         if (handler != null) {
             handler.beforeStart();
         }
     }
 
     @Override
-    protected Void doInBackground(Void... voids) {
+    public Void doInBackground(Void... voids) {
         try {
             TusClient client = new TusClient();
             client.setUploadCreationURL(new URL("https://api.na-backend.odysee.com/api/v2/publish/"));
@@ -81,7 +71,7 @@ public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
                 protected void makeAttempt() throws ProtocolException, IOException {
                     TusUploader uploader = client.createUpload(upload);
                     uploader.setChunkSize(1024 * 1024);
-                    while (uploader.uploadChunk() > -1);
+                    while (uploader.uploadChunk() > -1) ;
                     uploader.finish();
 
                     URL notifyURL = new URL(uploader.getUploadURL().toString() + "/notify");
@@ -105,7 +95,7 @@ public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
                     requestBuilder.addHeader("X-Lbry-Auth-Token", authToken);
                     requestBuilder.addHeader("Tus-Resumable", "1.0.0");
                     Request request = requestBuilder.build();
-                    OkHttpClient client  = new OkHttpClient.Builder()
+                    OkHttpClient client = new OkHttpClient.Builder()
                             .writeTimeout(300, TimeUnit.SECONDS)
                             .readTimeout(300, TimeUnit.SECONDS)
                             .build();
@@ -124,7 +114,7 @@ public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
                             }
                         }
                     } catch (IOException | LbryResponseException | ClassCastException
-                            | JSONException ex) {
+                             | JSONException ex) {
                         error = ex;
                     }
                 }
@@ -138,8 +128,7 @@ public class TusPublishTask extends TaskDelegate<Void, Void, Void> {
     }
 
     @Override
-    protected void onPostExecute(Void unused) {
-        Helper.setViewVisibility(progressView, View.GONE);
+    public void onPostExecute(Void unused) {
         if (handler != null) {
             if (claimResult != null) {
                 handler.onSuccess(claimResult);
