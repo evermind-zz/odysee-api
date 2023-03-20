@@ -120,7 +120,7 @@ public class Transaction {
         }
 
         if (descStringId == -1) {
-            descStringId = transaction.getValue().signum() == -1 || transaction.getFee().signum() == -1 ? R.string.spend : R.string.receive;
+            descStringId = transaction.getValue().signum() == -1 || transaction.getFee().signum() == -1 ? "spend" : "receive";
         }
         transaction.setDescriptionStringId(descStringId);
 
