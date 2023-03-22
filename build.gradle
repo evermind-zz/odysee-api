@@ -8,8 +8,8 @@ allprojects {
     sourceCompatibility = JavaVersion.VERSION_11
     targetCompatibility = JavaVersion.VERSION_11
 
-    version 'v0.1.0'
-    group 'com.github.bravenewpipe'
+    version 'v0.0.1'
+    group 'com.github.evermind-zz'
 
     repositories {
         google()
@@ -25,12 +25,6 @@ allprojects {
                 }
             }
         }
-    }
-
-    ext {
-        nanojsonVersion = "1d9e1aea9049fc9f85e68b43ba39fe7be1c1f751"
-        spotbugsVersion = "4.7.3"
-        junitVersion = "5.9.2"
     }
 }
 
