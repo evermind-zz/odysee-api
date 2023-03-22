@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -40,11 +40,11 @@ public class FetchStatCountTaskDelegate extends TaskDelegate<Void, Void, List<In
             }
 
             JSONArray results = (JSONArray)
-                    LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call(
+                    Lbryio.getInstance().parseResponse(Lbryio.getInstance().call(
                             stat == STAT_VIEW_COUNT ? "file" : "subscription",
                             stat == STAT_VIEW_COUNT ? "view_count" : "sub_count",
-                            LbryioJava.getInstance().buildSingleListParam("claim_id", claimIds),
-                            Helper.METHOD_GET, false));
+                            Lbryio.getInstance().buildSingleListParam("claim_id", claimIds),
+                            Helper.METHOD_GET, null));
             if (results != null) {
                 for (int i = 0; i < results.length(); i++) {
                     counts.add(results.getInt(i));

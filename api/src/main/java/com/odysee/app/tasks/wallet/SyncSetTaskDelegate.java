@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import org.json.JSONObject;
 
@@ -31,8 +31,8 @@ public class SyncSetTaskDelegate extends TaskDelegate<Void, Void, String> {
             options.put("old_hash", oldHash);
             options.put("new_hash", newHash);
             options.put("data", data);
-            JSONObject response = (JSONObject) LbryioJava.getInstance().parseResponse(
-                    LbryioJava.getInstance().call("sync", "set", options, Helper.METHOD_POST, false));
+            JSONObject response = (JSONObject) Lbryio.getInstance().parseResponse(
+                    Lbryio.getInstance().call("sync", "set", options, Helper.METHOD_POST, null));
             String hash = Helper.getJSONString("hash", null, response);
             return hash;
         } catch (LbryioRequestException | LbryioResponseException | ClassCastException ex) {

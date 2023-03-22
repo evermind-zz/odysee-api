@@ -8,7 +8,7 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 public class EmailResendTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
     private final String email;
@@ -28,7 +28,7 @@ public class EmailResendTaskDelegate extends TaskDelegate<Void, Void, Boolean> {
         try {
             Map<String, String> options = new HashMap<>();
             options.put("email", email);
-            LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user_email", "resend_token", options, Helper.METHOD_POST, false));
+            Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("user_email", "resend_token", options, Helper.METHOD_POST, null));
         } catch (LbryioRequestException | LbryioResponseException ex) {
             error = ex;
             return false;

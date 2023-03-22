@@ -2,7 +2,7 @@ package com.odysee.app.supplier;
 
 import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import java.util.Map;
 import java.util.function.Supplier;
@@ -17,7 +17,7 @@ public class NotificationUpdateSupplier implements Supplier<Boolean> {
     @Override
     public Boolean get() {
         try {
-            Object result = LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("notification", "edit", options, false));
+            Object result = Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("notification", "edit", options, null));
             String resultString = "";
 
             if (result != null)

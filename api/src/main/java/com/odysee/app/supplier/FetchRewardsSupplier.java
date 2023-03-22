@@ -3,7 +3,7 @@ package com.odysee.app.supplier;
 import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.model.lbryinc.Reward;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -24,7 +24,7 @@ public class FetchRewardsSupplier implements Supplier<List<Reward>> {
     public List<Reward> get() {
         List<Reward> rewards = new ArrayList<>();
         try {
-            JSONArray results = (JSONArray) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("reward", "list", options, false));
+            JSONArray results = (JSONArray) Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("reward", "list", options, null));
             rewards = new ArrayList<>();
             if (results != null) {
                 for (int i = 0; i < results.length(); i++) {

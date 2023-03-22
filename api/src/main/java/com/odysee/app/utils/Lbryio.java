@@ -31,6 +31,8 @@ import com.odysee.app.model.WalletSync;
 import com.odysee.app.model.lbryinc.Reward;
 import com.odysee.app.model.lbryinc.Subscription;
 import com.odysee.app.model.lbryinc.User;
+import com.odysee.app.tasks.AuthTokenHandler;
+
 import lombok.Data;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -39,7 +41,7 @@ import okhttp3.Response;
 import okhttp3.ResponseBody;
 
 @Data
-public abstract class Lbryio {
+public class Lbryio {
 
     public User currentUser;
     public boolean userHasSyncedWallet = false;
@@ -68,14 +70,88 @@ public abstract class Lbryio {
 
     private final org.slf4j.Logger log = LoggerFactory.getLogger(Lbryio.class);
 
-    public Response call(String resource, String action, boolean useAccountForAuthToken) throws LbryioRequestException, LbryioResponseException {
-        return call(resource, action, null, Helper.METHOD_GET, useAccountForAuthToken);
+    private static Lbryio instance;
+
+    public static synchronized Lbryio getInstance() {
+        if (instance == null) {
+            instance = new Lbryio();
+        }
+        return instance;
+    }
+    public Response call(String resource, String action, AuthTokenHandler tokenHandler) throws LbryioRequestException, LbryioResponseException {
+        return call(resource, action, null, Helper.METHOD_GET, tokenHandler);
     }
 
-    public Response call(String resource, String action, Map<String, String> options, boolean useAccountForAuthToken) throws LbryioRequestException, LbryioResponseException {
-        return call(resource, action, options, Helper.METHOD_GET, useAccountForAuthToken);
+    public Response call(String resource, String action, Map<String, String> options, AuthTokenHandler tokenHandler) throws LbryioRequestException, LbryioResponseException {
+        return call(resource, action, options, Helper.METHOD_GET, tokenHandler);
     }
 
+    public Response call(String resource, String action, Map<String, String> options, String method, AuthTokenHandler tokenHandler)
+            throws LbryioRequestException, LbryioResponseException {
+        String authToken = AUTH_TOKEN;
+
+        if (tokenHandler != null) {
+            final String authTokenFromAccount = tokenHandler.getAuthTokenFromAccount();
+            if (authTokenFromAccount != null) {
+                authToken = authTokenFromAccount;
+            }
+        }
+
+        if (options != null && options.containsKey("auth_token"))
+            authToken = options.get("auth_token");
+        if (Helper.isNullOrEmpty(authToken) && !generatingAuthToken) {
+            // Only call getAuthToken if not calling /user/new
+            authToken = getAuthToken();
+        }
+
+        /*if (BuildConfig.DEBUG) {
+            log.debug(TAG, String.format("Using authToken for request: %s", authToken));
+        }*/
+
+        String url = String.format("%s/%s/%s", CONNECTION_STRING, resource, action);
+        if (Helper.METHOD_GET.equalsIgnoreCase(method)) {
+            //Uri.Builder uriBuilder = Uri.parse(url).buildUpon();
+            URIBuilder uriBuilder1 = URIBuilder.parse(url);
+            if (!Helper.isNullOrEmpty(authToken)) {
+                //uriBuilder.appendQueryParameter(AUTH_TOKEN_PARAM, authToken);
+                uriBuilder1.withQueryParameter(AUTH_TOKEN_PARAM, authToken);
+            }
+            if (options != null) {
+                for (Map.Entry<String, String> option : options.entrySet()) {
+                    //uriBuilder.appendQueryParameter(option.getKey(), option.getValue());
+                    uriBuilder1.withQueryParameter(option.getKey(), option.getValue());
+                }
+            }
+            //url = uriBuilder.build().toString();
+            try {
+                url = uriBuilder1.build().toString();
+            } catch (URISyntaxException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        /*if (BuildConfig.DEBUG) {
+            log.debug(TAG, String.format("Request Method: %s, Sending request to URL: %s", method, url));
+        }*/
+
+        log.info(getCallTrace(resource, action, options, method, tokenHandler.toString(), authToken, url));
+        Request.Builder builder = new Request.Builder().url(url);
+        if (Helper.METHOD_POST.equalsIgnoreCase(method)) {
+            RequestBody body = RequestBody.create(buildQueryString(authToken, options), Helper.FORM_MEDIA_TYPE);
+            builder.post(body);
+        }
+
+        Request request = builder.build();
+        OkHttpClient client = new OkHttpClient.Builder().
+                writeTimeout(120, TimeUnit.SECONDS).
+                readTimeout(120, TimeUnit.SECONDS).
+                build();
+        try {
+            return client.newCall(request).execute();
+        } catch (IOException ex) {
+            throw new LbryioRequestException(String.format("%s request to %s/%s failed", method, resource, action), ex);
+        }
+    }
     public Response call(String resource, String action, Map<String, String> options, String method, boolean useAccountForAuthToken)
             throws LbryioRequestException, LbryioResponseException {
         String authToken = AUTH_TOKEN;
@@ -148,7 +224,7 @@ public abstract class Lbryio {
      *
      * @return null possible if no account or no 'auth_token_type'
      */
-    protected abstract String getAuthTokenFromAccount();
+    protected String getAuthTokenFromAccount() { return null;}
 
     private String buildQueryString(String authToken, Map<String, String> options) {
         StringBuilder qs = new StringBuilder();
@@ -310,7 +386,7 @@ public abstract class Lbryio {
         }
     }
 
-    protected abstract void broadcastAuthTokenGenerated();
+    protected void broadcastAuthTokenGenerated() {}
 
     public Map<String, String> buildSingleParam(String key, String value) {
         Map<String, String> params = new HashMap<>();
@@ -426,12 +502,12 @@ public abstract class Lbryio {
     }
 
     public String getCallTrace(String resource, String action, Map<String, String> options,
-                               String method, boolean useAccountForAuthToken, String authToken, String url) {
+                               String method, AuthTokenHandler tokenHandler, String authToken, String url) {
         String prefix = "callTracer " + "[PARAMETERS]resource=" + resource
                 + "|action=" + action
                 + "|options=" + options.toString()
                 + "|method=" + method
-                + "|useAccountForAuthToken=" + useAccountForAuthToken
+                + "|tokenHandler=" + tokenHandler.toString()
                 + "[GENERATED_PARAMETERS]authToken=" + authToken
                 + "|url=" + url +
                 "\n";

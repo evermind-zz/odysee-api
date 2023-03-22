@@ -5,7 +5,7 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.model.lbryinc.Invitee;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -25,7 +25,7 @@ public class FetchInviteStatusTaskDelegate extends TaskDelegate<Void, Void, List
     public List<Invitee> doInBackground(Void... params) {
         List<Invitee> invitees = null;
         try {
-            JSONObject status = (JSONObject) LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user", "invite_status", null, false));
+            JSONObject status = (JSONObject) Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("user", "invite_status", null, null));
             JSONArray inviteesArray = status.getJSONArray("invitees");
             invitees = new ArrayList<>();
             for (int i = 0; i < inviteesArray.length(); i++) {

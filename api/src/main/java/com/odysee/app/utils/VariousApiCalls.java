@@ -25,7 +25,7 @@ public class VariousApiCalls {
                 options.put("auth_token", authToken);
             }
 
-            //LbryioAndroid.getInstance().call("file", "view", options, false).close();
+            //Lbryio.getInstance().call("file", "view", options, null).close();
         }
     }
 }

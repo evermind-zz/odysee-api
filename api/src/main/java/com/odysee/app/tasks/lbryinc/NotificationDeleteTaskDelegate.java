@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import java.util.HashMap;
 import java.util.List;
@@ -22,7 +22,7 @@ public class NotificationDeleteTaskDelegate extends TaskDelegate<Void, Void, Boo
         options.put("notification_ids", Helper.joinL(ids, ","));
 
         try {
-            Object result = LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("notification", "delete", options, false));
+            Object result = Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("notification", "delete", options, null));
             return "ok".equalsIgnoreCase(result.toString());
         } catch (LbryioResponseException | LbryioRequestException ex) {
             // pass

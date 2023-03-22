@@ -5,7 +5,7 @@ import com.odysee.app.exceptions.LbryioResponseException;
 import com.odysee.app.tasks.GenericTaskHandler;
 import com.odysee.app.tasks.TaskDelegate;
 import com.odysee.app.utils.Helper;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -41,7 +41,7 @@ public class PhoneNewVerifyTaskDelegate extends TaskDelegate<Void, Void, Boolean
             }
 
             String action = isVerify ? "phone_number_confirm" : "phone_number_new";
-            LbryioJava.getInstance().parseResponse(LbryioJava.getInstance().call("user", action, options, Helper.METHOD_POST, false));
+            Lbryio.getInstance().parseResponse(Lbryio.getInstance().call("user", action, options, Helper.METHOD_POST, null));
         } catch (LbryioResponseException | LbryioRequestException ex) {
             error = ex;
             return false;
