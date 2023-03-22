@@ -124,6 +124,7 @@ public abstract class Lbryio {
             log.debug(TAG, String.format("Request Method: %s, Sending request to URL: %s", method, url));
         }*/
 
+        log.info(getCallTrace(resource, action, options, method, useAccountForAuthToken, authToken, url));
         Request.Builder builder = new Request.Builder().url(url);
         if (Helper.METHOD_POST.equalsIgnoreCase(method)) {
             RequestBody body = RequestBody.create(buildQueryString(authToken, options), Helper.FORM_MEDIA_TYPE);
@@ -422,5 +423,25 @@ public abstract class Lbryio {
                 }
             }
         }
+    }
+
+    public String getCallTrace(String resource, String action, Map<String, String> options,
+                               String method, boolean useAccountForAuthToken, String authToken, String url) {
+        String prefix = "callTracer " + "[PARAMETERS]resource=" + resource
+                + "|action=" + action
+                + "|options=" + options.toString()
+                + "|method=" + method
+                + "|useAccountForAuthToken=" + useAccountForAuthToken
+                + "[GENERATED_PARAMETERS]authToken=" + authToken
+                + "|url=" + url +
+                "\n";
+
+        StackTraceElement[] eles = Thread.currentThread().getStackTrace();
+        String res = "";
+
+        for (StackTraceElement ste : eles) {
+            res += ste + "\n\t";
+        }
+        return prefix + res;
     }
 }
