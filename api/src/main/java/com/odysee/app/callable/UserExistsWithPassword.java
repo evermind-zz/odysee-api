@@ -2,9 +2,9 @@ package com.odysee.app.callable;
 
 import com.odysee.app.exceptions.LbryioRequestException;
 import com.odysee.app.exceptions.LbryioResponseException;
+import com.odysee.app.tasks.AuthTokenHandler;
 import com.odysee.app.utils.Helper;
 import com.odysee.app.utils.Lbryio;
-import com.odysee.app.utils.LbryioJava;
 
 import org.json.JSONObject;
 import org.slf4j.LoggerFactory;
@@ -20,8 +20,11 @@ public class UserExistsWithPassword implements Callable<Boolean> {
     private final String email;
 
     private final org.slf4j.Logger log = LoggerFactory.getLogger(UserExistsWithPassword.class);
-    public UserExistsWithPassword(String email) {
+    private final AuthTokenHandler authTokenHandler;
+
+    public UserExistsWithPassword(String email, AuthTokenHandler authTokenHandler) {
         this.email = email;
+        this.authTokenHandler = authTokenHandler;
     }
 
     @Override
@@ -30,7 +33,7 @@ public class UserExistsWithPassword implements Callable<Boolean> {
         options.put("email", email);
 
         try {
-            Response response = LbryioJava.getInstance().call("user", "exists", options, Helper.METHOD_POST, true);
+            Response response = Lbryio.getInstance().call("user", "exists", options, Helper.METHOD_POST, authTokenHandler);
 
             if (response.isSuccessful()) {
                 ResponseBody responseBody = response.body();

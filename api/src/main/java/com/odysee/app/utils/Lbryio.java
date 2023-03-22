@@ -78,20 +78,20 @@ public class Lbryio {
         }
         return instance;
     }
-    public Response call(String resource, String action, AuthTokenHandler tokenHandler) throws LbryioRequestException, LbryioResponseException {
-        return call(resource, action, null, Helper.METHOD_GET, tokenHandler);
+    public Response call(String resource, String action, AuthTokenHandler authTokenHandler) throws LbryioRequestException, LbryioResponseException {
+        return call(resource, action, null, Helper.METHOD_GET, authTokenHandler);
     }
 
-    public Response call(String resource, String action, Map<String, String> options, AuthTokenHandler tokenHandler) throws LbryioRequestException, LbryioResponseException {
-        return call(resource, action, options, Helper.METHOD_GET, tokenHandler);
+    public Response call(String resource, String action, Map<String, String> options, AuthTokenHandler authTokenHandler) throws LbryioRequestException, LbryioResponseException {
+        return call(resource, action, options, Helper.METHOD_GET, authTokenHandler);
     }
 
-    public Response call(String resource, String action, Map<String, String> options, String method, AuthTokenHandler tokenHandler)
+    public Response call(String resource, String action, Map<String, String> options, String method, AuthTokenHandler authTokenHandler)
             throws LbryioRequestException, LbryioResponseException {
         String authToken = AUTH_TOKEN;
 
-        if (tokenHandler != null) {
-            final String authTokenFromAccount = tokenHandler.getAuthTokenFromAccount();
+        if (authTokenHandler != null) {
+            final String authTokenFromAccount = authTokenHandler.getAuthTokenFromAccount();
             if (authTokenFromAccount != null) {
                 authToken = authTokenFromAccount;
             }
@@ -101,7 +101,7 @@ public class Lbryio {
             authToken = options.get("auth_token");
         if (Helper.isNullOrEmpty(authToken) && !generatingAuthToken) {
             // Only call getAuthToken if not calling /user/new
-            authToken = getAuthToken();
+            authToken = getAuthToken(authTokenHandler);
         }
 
         /*if (BuildConfig.DEBUG) {
@@ -134,73 +134,7 @@ public class Lbryio {
             log.debug(TAG, String.format("Request Method: %s, Sending request to URL: %s", method, url));
         }*/
 
-        log.info(getCallTrace(resource, action, options, method, tokenHandler.toString(), authToken, url));
-        Request.Builder builder = new Request.Builder().url(url);
-        if (Helper.METHOD_POST.equalsIgnoreCase(method)) {
-            RequestBody body = RequestBody.create(buildQueryString(authToken, options), Helper.FORM_MEDIA_TYPE);
-            builder.post(body);
-        }
-
-        Request request = builder.build();
-        OkHttpClient client = new OkHttpClient.Builder().
-                writeTimeout(120, TimeUnit.SECONDS).
-                readTimeout(120, TimeUnit.SECONDS).
-                build();
-        try {
-            return client.newCall(request).execute();
-        } catch (IOException ex) {
-            throw new LbryioRequestException(String.format("%s request to %s/%s failed", method, resource, action), ex);
-        }
-    }
-    public Response call(String resource, String action, Map<String, String> options, String method, boolean useAccountForAuthToken)
-            throws LbryioRequestException, LbryioResponseException {
-        String authToken = AUTH_TOKEN;
-
-        if (useAccountForAuthToken) {
-            final String authTokenFromAccount = getAuthTokenFromAccount();
-            if (authTokenFromAccount != null) {
-                authToken = authTokenFromAccount;
-            }
-        }
-
-        if (options != null && options.containsKey("auth_token"))
-            authToken = options.get("auth_token");
-        if (Helper.isNullOrEmpty(authToken) && !generatingAuthToken) {
-            // Only call getAuthToken if not calling /user/new
-            authToken = getAuthToken();
-        }
-
-        /*if (BuildConfig.DEBUG) {
-            log.debug(TAG, String.format("Using authToken for request: %s", authToken));
-        }*/
-
-        String url = String.format("%s/%s/%s", CONNECTION_STRING, resource, action);
-        if (Helper.METHOD_GET.equalsIgnoreCase(method)) {
-            //Uri.Builder uriBuilder = Uri.parse(url).buildUpon();
-            URIBuilder uriBuilder1 = URIBuilder.parse(url);
-            if (!Helper.isNullOrEmpty(authToken)) {
-                //uriBuilder.appendQueryParameter(AUTH_TOKEN_PARAM, authToken);
-                uriBuilder1.withQueryParameter(AUTH_TOKEN_PARAM, authToken);
-            }
-            if (options != null) {
-                for (Map.Entry<String, String> option : options.entrySet()) {
-                    //uriBuilder.appendQueryParameter(option.getKey(), option.getValue());
-                    uriBuilder1.withQueryParameter(option.getKey(), option.getValue());
-                }
-            }
-            //url = uriBuilder.build().toString();
-            try {
-                url = uriBuilder1.build().toString();
-            } catch (URISyntaxException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
-        /*if (BuildConfig.DEBUG) {
-            log.debug(TAG, String.format("Request Method: %s, Sending request to URL: %s", method, url));
-        }*/
-
-        log.info(getCallTrace(resource, action, options, method, useAccountForAuthToken, authToken, url));
+        log.info(getCallTrace(resource, action, options, method, authTokenHandler, authToken, url));
         Request.Builder builder = new Request.Builder().url(url);
         if (Helper.METHOD_POST.equalsIgnoreCase(method)) {
             RequestBody body = RequestBody.create(buildQueryString(authToken, options), Helper.FORM_MEDIA_TYPE);
@@ -248,7 +182,7 @@ public class Lbryio {
         return qs.toString();
     }
 
-    public String getAuthToken() throws LbryioRequestException, LbryioResponseException {
+    public String getAuthToken(AuthTokenHandler authTokenHandler) throws LbryioRequestException, LbryioResponseException {
         // fetch a new auth token
         if (Helper.isNullOrEmpty(Lbry.INSTALLATION_ID)) {
             throw new LbryioRequestException("The LBRY installation ID is not set.");
@@ -263,7 +197,7 @@ public class Lbryio {
         options.put("auth_token", "");
         options.put("language", "en");
         options.put("app_id", Lbry.INSTALLATION_ID);
-        Response response = call("user", "new", options, "post", true);
+        Response response = call("user", "new", options, "post", authTokenHandler);
         try {
             JSONObject json = (JSONObject) parseResponse(response);
             /*if (BuildConfig.DEBUG) {
@@ -337,9 +271,9 @@ public class Lbryio {
         }
     }
 
-    public User fetchCurrentUser() throws AuthTokenInvalidatedException {
+    public User fetchCurrentUser(AuthTokenHandler authTokenHandler) throws AuthTokenInvalidatedException {
         try {
-            Response response = call("user", "me", true);
+            Response response = call("user", "me", authTokenHandler);
             JSONObject object = (JSONObject) parseResponse(response);
             Type type = new TypeToken<User>(){}.getType();
             Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES).create();
@@ -370,8 +304,8 @@ public class Lbryio {
         return currentUser != null && currentUser.isHasVerifiedEmail();
     }
 
-    public void authenticate() throws AuthTokenInvalidatedException {
-        User user = fetchCurrentUser();
+    public void authenticate(AuthTokenHandler authTokenHandler) throws AuthTokenInvalidatedException {
+        User user = fetchCurrentUser(authTokenHandler);
         if (user != null) {
             currentUser = user;
         }
@@ -379,7 +313,7 @@ public class Lbryio {
 
     public void loadExchangeRate() {
         try {
-            JSONObject response = (JSONObject) parseResponse(call("lbc", "exchange_rate", false));
+            JSONObject response = (JSONObject) parseResponse(call("lbc", "exchange_rate", null));
             LBCUSDRate = Helper.getJSONDouble("lbc_usd", 0, response);
         } catch (LbryioResponseException | LbryioRequestException | ClassCastException ex) {
             // pass
