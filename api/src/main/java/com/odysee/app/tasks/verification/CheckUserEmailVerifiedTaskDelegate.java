@@ -4,7 +4,7 @@ import com.odysee.app.exceptions.AuthTokenInvalidatedException;
 import com.odysee.app.model.lbryinc.User;
 import com.odysee.app.tasks.AuthTokenHandler;
 import com.odysee.app.tasks.TaskDelegateWithAuthTokenHandler;
-import com.odysee.app.utils.LbryioJava;
+import com.odysee.app.utils.Lbryio;
 
 public class CheckUserEmailVerifiedTaskDelegate extends TaskDelegateWithAuthTokenHandler<Void, Void, Boolean> {
     private final CheckUserEmailVerifiedHandler handler;
@@ -16,7 +16,7 @@ public class CheckUserEmailVerifiedTaskDelegate extends TaskDelegateWithAuthToke
 
     public Boolean doInBackground(Void... params) {
         try {
-            User user = LbryioJava.getInstance().fetchCurrentUser(authTokenHandler);
+            User user = Lbryio.getInstance().fetchCurrentUser(authTokenHandler);
             return user != null && user.isHasVerifiedEmail();
         } catch (AuthTokenInvalidatedException ex) {
             return false;

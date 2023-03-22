@@ -533,14 +533,14 @@ public final class Helper {
         List<Claim> filtered = new ArrayList<>();
         for (Claim claim : claims) {
             String outpoint = String.format("%s:%d", claim.getTxid(), claim.getNout());
-            if (LbryioJava.getInstance().blockedOutpoints.contains(outpoint) || LbryioJava.getInstance().filteredOutpoints.contains(outpoint)) {
+            if (Lbryio.getInstance().blockedOutpoints.contains(outpoint) || Lbryio.getInstance().filteredOutpoints.contains(outpoint)) {
                 continue;
             }
 
             if (claim.getSigningChannel() != null) {
                 Claim signingChannel = claim.getSigningChannel();
                 String channelOutpoint = String.format("%s:%d", signingChannel.getTxid(), signingChannel.getNout());
-                if (LbryioJava.getInstance().blockedOutpoints.contains(channelOutpoint) || LbryioJava.getInstance().filteredOutpoints.contains(channelOutpoint)) {
+                if (Lbryio.getInstance().blockedOutpoints.contains(channelOutpoint) || Lbryio.getInstance().filteredOutpoints.contains(channelOutpoint)) {
                     continue;
                 }
             }
@@ -555,13 +555,13 @@ public final class Helper {
         if (claim.getSigningChannel() != null) {
             Claim signingChannel = claim.getSigningChannel();
             String channelOutpoint = String.format("%s:%d", signingChannel.getTxid(), signingChannel.getNout());
-            if (LbryioJava.getInstance().blockedOutpoints.contains(channelOutpoint)) {
+            if (Lbryio.getInstance().blockedOutpoints.contains(channelOutpoint)) {
                 return true;
             }
         }
 
         String outpoint = String.format("%s:%d", claim.getTxid(), claim.getNout());
-        return LbryioJava.getInstance().blockedOutpoints.contains(outpoint);
+        return Lbryio.getInstance().blockedOutpoints.contains(outpoint);
     }
 
     public static Map<String, Object> buildPublishOptions(Claim claim) {
