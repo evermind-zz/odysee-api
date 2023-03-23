@@ -439,9 +439,9 @@ public class Lbryio {
                                String method, AuthTokenHandler tokenHandler, String authToken, String url) {
         String prefix = "callTracer " + "[PARAMETERS]resource=" + resource
                 + "|action=" + action
-                + "|options=" + options.toString()
+                + "|options=" + (options != null ? options.toString() : "")
                 + "|method=" + method
-                + "|tokenHandler=" + tokenHandler.toString()
+                + "|tokenHandler=" + (tokenHandler != null ? tokenHandler.toString() : "")
                 + "[GENERATED_PARAMETERS]authToken=" + authToken
                 + "|url=" + url +
                 "\n";
