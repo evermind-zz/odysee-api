@@ -1,0 +1,2 @@
+- this is extracted code of odysee-android to make it a android agnostic java library. My fork of odysee-android uses this extracted api.
+- WIP, current state may work, I haven't looked at the code for more than two years (2025)
